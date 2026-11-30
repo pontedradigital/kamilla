@@ -14,6 +14,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - 30/11/2026: as 166 imagens refeitas a partir dos PNG em alta que a cliente mandou (`imagens-alta-png.zip`). WebP com qualidade 92, na resolução original e com transparência nas flores. As fotos da home e do Sobre passaram de JPG para WebP. Os ícones foram otimizados sem perda.
 
 - 30/11/2026: corrigido o erro "Application error" ao sair da home para Trabalhos/Sobre (PT e EN). Causa: o efeito das flores (commit ed56f15) prende a seção com `pin` do GSAP, que coloca um `pin-spacer` em volta da `div` das flores; ao trocar de página, o React tentava remover essa `div` do lugar antigo e quebrava (`removeChild`). Solução: invólucro `<div>` em volta das flores em `src/views/Home.tsx`.
+- 30/11/2026: fase 1 do motion, as flores. Cena refeita em `src/components/Reveal.tsx` (bloco `[data-pixel-flores]`): o círculo nasce de um ponto com um contorno se desenhando, a flor sobe e uma linha de montagem sobe junto (abaixo dela a imagem completa, acima só os pixels chegando). Entrada escalonada: centro, esquerda, direita. No celular: cena mais alta (`aspect-ratio 1/1.25` em `secoes.module.css`), menos subida e menos espalhamento, e o círculo não corta mais.
 
 ## O que funcionou
 - Conversão com Pillow: WebP com qualidade 92 e método 6 (script em `converter.py`, na pasta temporária da conversa; a lógica está descrita aqui).
@@ -25,10 +26,11 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Peso: as imagens passaram de 9,5 MB para 17 MB no total. Cada página carrega só as imagens do projeto, e com carregamento tardio.
 
 ## Última solicitação
-30/11/2026: as páginas Trabalhos e Sobre (e /en/trabalhos e /en/sobre) davam "Application error" ao serem abertas a partir da home. Corrigido e testado: home rolada até as flores (com a seção presa) → Work e → About abrem sem erro e o console fica limpo. Commit e push na `main`. Antes disso, foi aprovada a proposta de motion (flores montadas de baixo para cima, Selected Work em spin scroll com explosão, partículas de fundo, perfil leve no celular).
+30/11/2026: fase 1 do motion (flores). Conferido no navegador em desktop (35%, 62% e fim da rolagem) e em celular (400 px): flor sem meia foto, sem corte, console limpo e a ida da home para o Sobre sem erro. Commit e push na `main`.
 
 ## Próximo passo
-- Implementar a proposta de motion em fases: 1) flores (sem meia foto e sem corte no celular), 2) Selected Work em spin scroll (cerca de 70% de tela por projeto e botão de pular), 3) partículas de fundo, 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
+- Seguir a proposta de motion: 2) Selected Work em spin scroll (cerca de 70% de tela por projeto e botão de pular), 3) partículas de fundo, 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
+- O site tem rolagem lateral de uns 23 px no celular (largura da página 423 px numa tela de 400 px). O problema já existia antes desta fase. Descobrir qual elemento passa da tela.
 - Conferir o site publicado depois do deploy automático (se houver) e pedir o retorno da Kamilla sobre as imagens.
 - Os documentos dela têm 27 projetos, mas o site mostra 19. Faltam 8, que não têm imagens no repositório: Usave App, Usave Branding, Max Pinzuti, Pursuu, Soccer Art, Elisa Marchi, Kamilla Emilia (marca pessoal) e Yourmindz Dashboard. A Yourmindz está unida a Yourmindz Website. Para incluir, é preciso pedir as imagens à cliente.
 - O texto do júri do MCB agora vai inteiro, como no documento, inclusive a parte sobre os outros autores. Confirmar com a Kamilla se ela quer manter.

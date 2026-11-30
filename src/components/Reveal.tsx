@@ -65,104 +65,139 @@ export default function Reveal() {
             if (icone) gsap.fromTo(icone, { rotate: i % 2 ? 270 : -270, scale: 0.4 }, { rotate: 0, scale: 1, ease: "back.out(1.6)", scrollTrigger: { trigger: li, start: "top bottom", end: "top 60%", scrub: 0.7 } });
           });
         });
-        // Flores: a parte em foto fica parada; só os pixels (lado quadriculado) entram, grandes e de fora,
-        // e se encaixam conforme a rolagem. A seção fica presa na tela (pin) até a flor completar.
+        // Flores (fase 1 do motion): a seção fica presa na tela e cada flor é montada de baixo para cima.
+        // 1) o círculo nasce de um ponto e um contorno se desenha em volta; 2) a flor sobe;
+        // 3) uma "linha de montagem" sobe junto: abaixo dela a flor está completa (imagem real),
+        //    acima dela só chegam os pixels, que se encaixam conforme a linha passa. Nunca aparece meia foto.
+        // O espalhamento é curto e lateral, para nada sair da área da cena (no celular cortava em cima e embaixo).
         document.querySelectorAll<HTMLElement>("[data-pixel-flores]").forEach((box) => {
           const imgs = Array.from(box.querySelectorAll<HTMLImageElement>("img")).filter((im) => im.offsetWidth > 0);
+          const discos = Array.from(box.querySelectorAll<HTMLElement>("span")).filter((d) => d.offsetWidth > 0);
           if (!imgs.length) return;
+          const celular = window.matchMedia("(max-width: 760px)").matches;
           const canvas = document.createElement("canvas");
           canvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2";
           box.appendChild(canvas);
           limpar.push(() => canvas.remove());
           const c2d = canvas.getContext("2d")!;
-          // separa cada imagem em "foto" (sólida) e "pixels" (quadradinhos com vão transparente)
-          type Fl = { im: HTMLImageElement; foto: HTMLCanvasElement; pix: HTMLCanvasElement };
-          const flores: Fl[] = [];
-          const separar = (im: HTMLImageElement): Fl => {
-            const W = im.naturalWidth, H = im.naturalHeight;
-            const src = document.createElement("canvas"); src.width = W; src.height = H;
-            const sc = src.getContext("2d", { willReadFrequently: true })!;
-            sc.drawImage(im, 0, 0);
-            const d = sc.getImageData(0, 0, W, H);
-            const A = d.data;
-            const S = new Uint32Array((W + 1) * (H + 1)); // soma dos transparentes
-            for (let y = 0; y < H; y++) { let lin = 0; for (let x = 0; x < W; x++) { lin += A[(y * W + x) * 4 + 3] < 128 ? 1 : 0; S[(y + 1) * (W + 1) + x + 1] = S[y * (W + 1) + x + 1] + lin; } }
-            const R = 5;
-            const fotoD = sc.createImageData(W, H), pixD = sc.createImageData(W, H);
-            for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-              const k = (y * W + x) * 4;
-              if (A[k + 3] < 8) continue;
-              const x0 = Math.max(0, x - R), x1 = Math.min(W, x + R + 1), y0 = Math.max(0, y - R), y1 = Math.min(H, y + R + 1);
-              const vazio = S[y1 * (W + 1) + x1] - S[y0 * (W + 1) + x1] - S[y1 * (W + 1) + x0] + S[y0 * (W + 1) + x0];
-              const alvo = vazio / ((x1 - x0) * (y1 - y0)) > 0.12 ? pixD : fotoD;
-              alvo.data[k] = A[k]; alvo.data[k + 1] = A[k + 1]; alvo.data[k + 2] = A[k + 2]; alvo.data[k + 3] = A[k + 3];
-            }
-            const foto = document.createElement("canvas"); foto.width = W; foto.height = H; foto.getContext("2d")!.putImageData(fotoD, 0, 0);
-            const pix = document.createElement("canvas"); pix.width = W; pix.height = H; pix.getContext("2d")!.putImageData(pixD, 0, 0);
-            return { im, foto, pix };
-          };
-          type Pt = { f: Fl; sx: number; sy: number; sw: number; sh: number; x: number; y: number; w: number; h: number; d: number };
-          let pts: Pt[] = [];
-          let rects: { f: Fl; x: number; y: number; w: number; h: number }[] = [];
+          const corDisco = discos[0] ? getComputedStyle(discos[0]).backgroundColor : "#222";
+          // ordem de entrada: a do centro primeiro (é a maior), depois esquerda e direita
+          const ATRASO = imgs.length === 1 ? [0] : [0.14, 0, 0.24];
+          const DUR = imgs.length === 1 ? 1 : 0.76;
+
+          type Bloco = { sx: number; sy: number; sw: number; sh: number; x: number; y: number; ox: number; oy: number; gira: number };
+          type Fl = { im: HTMLImageElement; x: number; y: number; w: number; h: number; blocos: Bloco[]; atraso: number; disco?: { cx: number; cy: number; r: number } };
+          let flores: Fl[] = [];
           let prog = 0;
+          const fonte = new Map<HTMLImageElement, Uint8ClampedArray>();
+          const alfa = (im: HTMLImageElement) => {
+            if (!fonte.has(im)) {
+              const c = document.createElement("canvas"); c.width = im.naturalWidth; c.height = im.naturalHeight;
+              const cc = c.getContext("2d", { willReadFrequently: true })!;
+              cc.drawImage(im, 0, 0);
+              fonte.set(im, cc.getImageData(0, 0, c.width, c.height).data);
+            }
+            return fonte.get(im)!;
+          };
           const montar = () => {
             const r = box.getBoundingClientRect();
             const dpr = Math.min(window.devicePixelRatio || 1, 2);
             canvas.width = r.width * dpr; canvas.height = r.height * dpr;
             c2d.setTransform(dpr, 0, 0, dpr, 0, 0);
-            const lado = Math.max(8, Math.round(r.width / 140)); // tamanho de cada bloco que voa, em px de tela
-            pts = []; rects = [];
-            flores.forEach((f) => {
-              const ir = f.im.getBoundingClientRect();
-              const x0 = ir.left - r.left, y0 = ir.top - r.top;
-              rects.push({ f, x: x0, y: y0, w: ir.width, h: ir.height });
-              const esc = f.im.naturalWidth / ir.width;
-              const pc = f.pix.getContext("2d", { willReadFrequently: true })!;
-              const dados = pc.getImageData(0, 0, f.pix.width, f.pix.height).data;
-              for (let y = 0; y < ir.height; y += lado) for (let x = 0; x < ir.width; x += lado) {
-                const sx = Math.floor(x * esc), sy = Math.floor(y * esc), sw = Math.ceil(lado * esc), sh = Math.ceil(lado * esc);
+            const lado = Math.max(celular ? 6 : 7, Math.round(r.width / (celular ? 70 : 150)));
+            flores = imgs.map((im, i) => {
+              const ir = im.getBoundingClientRect();
+              const x = ir.left - r.left, y = ir.top - r.top, w = ir.width, h = ir.height;
+              const dr = discos[i]?.getBoundingClientRect();
+              const disco = dr ? { cx: dr.left - r.left + dr.width / 2, cy: dr.top - r.top + dr.height / 2, r: dr.width / 2 } : undefined;
+              const esc = im.naturalWidth / w;
+              const A = alfa(im), NW = im.naturalWidth, NH = im.naturalHeight;
+              const blocos: Bloco[] = [];
+              for (let by = 0; by < h; by += lado) for (let bx = 0; bx < w; bx += lado) {
+                const sx = Math.floor(bx * esc), sy = Math.floor(by * esc), sw = Math.ceil(lado * esc), sh = Math.ceil(lado * esc);
                 let tem = false;
-                for (let yy = sy; yy < Math.min(sy + sh, f.pix.height) && !tem; yy += 2) for (let xx = sx; xx < Math.min(sx + sw, f.pix.width); xx += 2) if (dados[(yy * f.pix.width + xx) * 4 + 3] > 100) { tem = true; break; }
-                if (tem) pts.push({ f, sx, sy, sw, sh, x: x0 + x, y: y0 + y, w: lado, h: lado, d: Math.random() });
+                for (let yy = sy; yy < Math.min(sy + sh, NH) && !tem; yy += 2) for (let xx = sx; xx < Math.min(sx + sw, NW); xx += 2) if (A[(yy * NW + xx) * 4 + 3] > 90) { tem = true; break; }
+                if (!tem) continue;
+                // espalhamento curto: para os lados e um pouco para cima, nunca além de ~22% da largura
+                const lat = (Math.random() - 0.5) * w * (celular ? 0.32 : 0.45);
+                blocos.push({ sx, sy, sw, sh, x: bx, y: by, ox: lat, oy: -Math.random() * h * 0.12, gira: (Math.random() - 0.5) * 1.4 });
               }
+              return { im, x, y, w, h, blocos, atraso: ATRASO[i] ?? 0, disco };
             });
             desenhar();
           };
+          const lim = (v: number) => Math.min(1, Math.max(0, v));
+          const saida = (t: number) => 1 - Math.pow(1 - t, 3);
+          const meio = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
           const desenhar = () => {
             const cw = box.clientWidth, ch = box.clientHeight;
             c2d.clearRect(0, 0, cw, ch);
-            const pronto = prog >= 0.999;
+            const pronto = prog >= 0.995;
             imgs.forEach((im) => (im.style.opacity = pronto ? "1" : "0"));
+            discos.forEach((d) => (d.style.opacity = pronto ? "1" : "0"));
             if (pronto) return;
-            rects.forEach((q) => c2d.drawImage(q.f.foto, q.x, q.y, q.w, q.h)); // a parte em foto já está lá
-            const cx = cw / 2, cy = ch / 2;
-            for (const p of pts) {
-              const q = Math.min(1, Math.max(0, (prog - p.d * 0.45) / 0.55));
+            for (const f of flores) {
+              const q = lim((prog - f.atraso) / DUR);
               if (q <= 0) continue;
-              const e = 1 - Math.pow(1 - q, 3);
-              const zoom = 1 + 6 * (1 - e);
-              const tam = 1 + 4 * (1 - e);
-              const w = p.w * tam, h = p.h * tam;
-              const x = cx + (p.x + p.w / 2 - cx) * zoom - w / 2, y = cy + (p.y + p.h / 2 - cy) * zoom - h / 2;
-              if (x > cw || y > ch || x + w < 0 || y + h < 0) continue;
-              c2d.globalAlpha = Math.min(1, q * 2.5);
-              c2d.drawImage(p.f.pix, p.sx, p.sy, p.sw, p.sh, x, y, w, h);
+              // 1) círculo: nasce de um ponto e o contorno se desenha por cima
+              if (f.disco) {
+                const s = saida(lim(q / 0.4));
+                c2d.fillStyle = corDisco;
+                c2d.globalAlpha = s;
+                c2d.beginPath(); c2d.arc(f.disco.cx, f.disco.cy, f.disco.r * (0.15 + 0.85 * s), 0, Math.PI * 2); c2d.fill();
+                const arco = saida(lim((q - 0.05) / 0.45));
+                const someAnel = 1 - lim((q - 0.75) / 0.25);
+                if (arco > 0 && someAnel > 0) {
+                  c2d.globalAlpha = 0.35 * someAnel;
+                  c2d.strokeStyle = "rgba(255,255,255,0.9)"; c2d.lineWidth = 1;
+                  c2d.beginPath(); c2d.arc(f.disco.cx, f.disco.cy, f.disco.r + 6, -Math.PI / 2, -Math.PI / 2 + arco * Math.PI * 2); c2d.stroke();
+                }
+              }
+              // 2) a flor sobe de baixo
+              const sobe = saida(lim((q - 0.08) / 0.5));
+              const dy = (1 - sobe) * f.h * (celular ? 0.12 : 0.3);
+              const surge = lim((q - 0.08) / 0.18);
+              // 3) linha de montagem, de baixo para cima
+              const a = meio(lim((q - 0.18) / 0.78));
+              const linha = f.h * (1 - a); // em coordenadas da flor (0 = topo)
+              c2d.globalAlpha = surge;
+              if (linha < f.h) {
+                const esc = f.im.naturalWidth / f.w;
+                const ly = Math.max(0, linha);
+                c2d.drawImage(f.im, 0, ly * esc, f.im.naturalWidth, (f.h - ly) * esc, f.x, f.y + dy + ly, f.w, f.h - ly);
+              }
+              const faixa = f.h * 0.38; // até onde, acima da linha, os pixels já aparecem chegando
+              for (const b of f.blocos) {
+                const dist = linha - (b.y + b.sh / (f.im.naturalWidth / f.w));
+                if (dist < 0) continue; // já coberto pela imagem completa
+                const t = dist / faixa;
+                if (t >= 1) continue;
+                const e = 1 - t; // 1 = encaixado
+                const tam = 0.45 + 0.55 * e;
+                const lado = (b.sw / (f.im.naturalWidth / f.w)) * tam;
+                const x = f.x + b.x + b.ox * t * t + (b.sw / (f.im.naturalWidth / f.w) - lado) / 2;
+                const y = f.y + dy + b.y + b.oy * t + (b.sh / (f.im.naturalWidth / f.w) - lado) / 2;
+                c2d.globalAlpha = surge * Math.pow(e, 1.6);
+                if (b.gira && t > 0.05) {
+                  c2d.save(); c2d.translate(x + lado / 2, y + lado / 2); c2d.rotate(b.gira * t);
+                  c2d.drawImage(f.im, b.sx, b.sy, b.sw, b.sh, -lado / 2, -lado / 2, lado, lado);
+                  c2d.restore();
+                } else c2d.drawImage(f.im, b.sx, b.sy, b.sw, b.sh, x, y, lado, lado);
+              }
             }
             c2d.globalAlpha = 1;
           };
           const iniciar = () => {
-            imgs.forEach((im) => { try { flores.push(separar(im)); } catch { /* imagem de outra origem */ } });
-            if (!flores.length) return;
             montar();
             const gatilho = ScrollTrigger.create({
-              trigger: box, start: "center center", end: "+=130%", pin: true, scrub: 0.5,
+              trigger: box, start: "center center", end: celular ? "+=110%" : "+=150%", pin: true, scrub: 0.5,
               onUpdate: (st) => { prog = st.progress; desenhar(); },
               onRefresh: (st) => { prog = st.progress; montar(); },
             });
             limpar.push(() => gatilho.kill(true));
           };
           Promise.all(imgs.map((im) => { im.loading = "eager"; return im.complete ? Promise.resolve() : new Promise((ok) => { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }); })).then(() => { if (!cancelado) iniciar(); });
-          limpar.push(() => imgs.forEach((im) => (im.style.opacity = "")));
+          limpar.push(() => { imgs.forEach((im) => (im.style.opacity = "")); discos.forEach((d) => (d.style.opacity = "")); });
         });
         document.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
           gsap.fromTo(el, { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });

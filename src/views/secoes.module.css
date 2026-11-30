@@ -42,8 +42,8 @@
 @media (max-width: 760px) {
   .workGrid, .services { grid-template-columns: 1fr; }
   .workGrid > :nth-child(even) { margin-top: 0; }
-  .flores { aspect-ratio: 1 / 1.05; }
-  .discoC { left: 8%; top: 22%; width: 84%; }
-  .florC { left: 21%; top: 4%; width: 58%; }
+  .flores { aspect-ratio: 1 / 1.25; overflow: visible; }
+  .discoC { left: 8%; top: 17%; width: 84%; }
+  .florC { left: 21%; top: 5%; width: 58%; }
   .discoE, .discoD, .florE, .florD { display: none; }
 }
