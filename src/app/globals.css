@@ -22,7 +22,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; } /* cacos da explosão não criam rolagem lateral */
 body {
   margin: 0;
   background: var(--bg);
@@ -69,8 +69,8 @@ button { font: inherit; color: inherit; }
   perspective: 1400px;
 }
 [data-works-grid][data-spin-on] > a:not(.pular-clone) {
-  position: absolute; left: 50%; top: 46%; width: min(860px, 78vw, (80svh - 120px) * 1.33); margin: 0 !important;
-  translate: -50% -50%; will-change: transform, opacity;
+  position: absolute; left: 50%; top: calc(50% + 28px); width: min(860px, 78vw, (72svh - 150px) * 1.33); margin: 0 !important;
+  will-change: transform, opacity; /* centro feito pelo GSAP (xPercent/yPercent) */
 }
 [data-works-grid][data-spin-on] .contador {
   position: absolute; left: 0; bottom: 4px; font-size: 14px; letter-spacing: .12em; color: var(--muted);

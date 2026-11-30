@@ -103,7 +103,7 @@ export default function Reveal() {
           cards.forEach((card, i) => {
             const t0 = i; // cada projeto ocupa 1 unidade da linha do tempo
             const lado = i % 2 ? 1 : -1;
-            gsap.set(card, { opacity: i === 0 ? 1 : 0, zIndex: n - i });
+            gsap.set(card, { xPercent: -50, yPercent: -50, opacity: i === 0 ? 1 : 0, zIndex: n - i });
             if (i > 0) {
               tl.fromTo(card, { opacity: 0, scale: 0.62, rotationY: 38 * lado, rotationZ: -4 * lado, y: 90, transformPerspective: 1400 },
                 { opacity: 1, scale: 1, rotationY: 0, rotationZ: 0, y: 0, ease: "power3.out", duration: 0.42 }, t0 - 0.12);

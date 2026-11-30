@@ -18,6 +18,9 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - 30/11/2026: fase 2 do motion, o Selected Work em spin scroll (`Reveal.tsx`, bloco `[data-works]`, com estilos no fim de `globals.css`). A grade fica presa e mostra um projeto por vez: ele entra girando em 3D, trava para leitura e explode em cacos (6x4 no desktop, 4x3 no celular) enquanto o próximo entra. Cerca de 70% de tela de rolagem por projeto (60% no celular), contador "01 / 06" e link "Pular trabalhos". Sem JS ou com "reduzir movimento", fica a grade normal.
 - 30/11/2026: transição entre páginas (`src/components/Transicao.tsx`, ligada em `src/app/layout.tsx`). Um véu cobre a página, o logo da barra vai grande para o centro, a rota troca, o logo explode e um furo no formato do logo (máscara CSS com `logo-escuro.svg`) cresce até a página nova aparecer de dentro das letras. Depois o logo volta à barra. O clique é capturado no documento antes do `<Link>` do Next.
 - 30/11/2026: fase 3 do motion, as partículas de fundo (`src/components/Particulas.tsx`, ligada em `src/app/layout.tsx`). Um canvas fixo atrás de tudo (`z-index:-1`) desenha pontos ligados por linhas. A rolagem empurra as partículas por profundidade, rolar rápido estica as ligações, e as partículas são puxadas para a divisa entre seções quando ela passa pelo meio da tela. A cor vai do creme ao terracota ao descer. São de 30 a 80 partículas, e a animação para com a aba escondida e não roda com "reduzir movimento".
+- 30/11/2026: as partículas de fundo foram reprovadas pelo Heitor ("não comunica com o site") e trocadas pelo fio de conexão (`src/components/Fio.tsx`; `Particulas.tsx` apagado). É uma linha terracota que se desenha com a rolagem, ligando o h1 e cada h2 da página, com um nó em cada título que acende quando o fio chega e uma ponta que brilha. Passa por trás do conteúdo.
+- 30/11/2026: cards do Selected Work cortados embaixo no desktop. Causa: o centro vinha do CSS `translate: -50% -50%`, que o GSAP converte em pixels e perde ao animar `y`. Agora o centro é feito pelo GSAP (`xPercent`/`yPercent`), e o card tem largura limitada pela altura da tela (`(72svh - 150px) * 1.33`) com o centro 28 px abaixo do meio.
+- 30/11/2026: `html { overflow-x: clip }` para os cacos da explosão não criarem rolagem lateral.
 
 ## O que funcionou
 - Conversão com Pillow: WebP com qualidade 92 e método 6 (script em `converter.py`, na pasta temporária da conversa; a lógica está descrita aqui).
@@ -30,7 +33,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Logo borrado na transição: a cópia do logo crescia com `scale`, e o navegador esticava o desenho de 86 px da barra. Resolvido animando largura, altura e posição (`left`, `top`, `width`, `height`), para o SVG ser redesenhado nítido. Não usar `scale` para aumentar o logo.
 
 ## Última solicitação
-30/11/2026: fase 3 (partículas de fundo). Conferido no navegador: desktop com a rede visível atrás dos trabalhos, 61 quadros por segundo e console limpo; celular (400 px) sem rolagem lateral. Build ok. Commit e push na `main`.
+30/11/2026: trabalhos cortados no desktop e partículas feias. Corrigidos os cards: conferidos os 6 projetos numa tela de 889 px de altura, todos entre 144 e 774 px, abaixo da barra (77 px). Partículas trocadas pelo fio de conexão, conferido no desktop e no celular, sem rolagem lateral. Build ok. Commit e push na `main`.
 
 ## Próximo passo
 - Seguir a proposta de motion: 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.

@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import Reveal from "@/components/Reveal";
 import Transicao from "@/components/Transicao";
-import Particulas from "@/components/Particulas";
+import Fio from "@/components/Fio";
 import PWA from "@/components/PWA";
 import { SITE } from "@/i18n/meta";
 import "./globals.css";
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <Reveal />
         <Transicao />
-        <Particulas />
+        <Fio />
         <PWA />
       </body>
     </html>
