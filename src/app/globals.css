@@ -91,11 +91,12 @@ button { font: inherit; color: inherit; }
 
 /* ── Transição entre páginas: o logo vai ao centro, explode e a página nova sai de dentro das letras ── */
 .transicao { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-.transicao .veu {
-  position: absolute; inset: 0; background: var(--bg); opacity: 0;
-  -webkit-mask: url(/img/logo-escuro.svg) center / var(--furo, 0px) auto no-repeat, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask: url(/img/logo-escuro.svg) center / var(--furo, 0px) auto no-repeat exclude, linear-gradient(#000 0 0);
+.transicao .veu { position: absolute; inset: 0; background: var(--bg); opacity: 0; }
+/* estouro laranja; o furo redondo (--furo) abre a página nova do centro para fora */
+.transicao .estouro {
+  position: absolute; inset: 0; background: var(--terra);
+  -webkit-mask: radial-gradient(circle at 50% 50%, transparent var(--furo, 0px), #000 calc(var(--furo, 0px) + 1px));
+  mask: radial-gradient(circle at 50% 50%, transparent var(--furo, 0px), #000 calc(var(--furo, 0px) + 1px));
 }
 .transicao img { position: absolute; max-width: none; }
 /* na explosão os cacos saem do card e voam pela tela */

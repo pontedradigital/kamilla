@@ -21,6 +21,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - 30/11/2026: as partículas de fundo foram reprovadas pelo Heitor ("não comunica com o site") e trocadas pelo fio de conexão (`src/components/Fio.tsx`; `Particulas.tsx` apagado). É uma linha terracota que se desenha com a rolagem, ligando o h1 e cada h2 da página, com um nó em cada título que acende quando o fio chega e uma ponta que brilha. Passa por trás do conteúdo.
 - 30/11/2026: cards do Selected Work cortados embaixo no desktop. Causa: o centro vinha do CSS `translate: -50% -50%`, que o GSAP converte em pixels e perde ao animar `y`. Agora o centro é feito pelo GSAP (`xPercent`/`yPercent`), e o card tem largura limitada pela altura da tela (`(72svh - 150px) * 1.33`) com o centro 28 px abaixo do meio.
 - 30/11/2026: `html { overflow-x: clip }` para os cacos da explosão não criarem rolagem lateral.
+- 30/11/2026: final da transição refeito a pedido do Heitor (o logo colorido sumia enquanto abria um furo com o formato do logo, e parecia "logo sobre logo"). Agora o logo vai ao centro, cresce e some dentro de um círculo terracota (`.estouro`, com `clip-path`) que toma a tela; com a tela toda laranja, a página nova abre do centro num círculo (máscara `radial-gradient` com `--furo`). Não há mais máscara com o formato do logo.
 
 ## O que funcionou
 - Conversão com Pillow: WebP com qualidade 92 e método 6 (script em `converter.py`, na pasta temporária da conversa; a lógica está descrita aqui).
@@ -33,7 +34,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Logo borrado na transição: a cópia do logo crescia com `scale`, e o navegador esticava o desenho de 86 px da barra. Resolvido animando largura, altura e posição (`left`, `top`, `width`, `height`), para o SVG ser redesenhado nítido. Não usar `scale` para aumentar o logo.
 
 ## Última solicitação
-30/11/2026: trabalhos cortados no desktop e partículas feias. Corrigidos os cards: conferidos os 6 projetos numa tela de 889 px de altura, todos entre 144 e 774 px, abaixo da barra (77 px). Partículas trocadas pelo fio de conexão, conferido no desktop e no celular, sem rolagem lateral. Build ok. Commit e push na `main`.
+30/11/2026: (1) cards do Selected Work cortados no desktop, corrigidos; (2) partículas trocadas pelo fio de conexão; (3) transição sem "dois logos": estouro laranja e depois a página abre em círculo. Conferido: a sequência medida quadro a quadro (o logo some aos 1,4 s, a tela fica toda laranja aos 1,6 s, a página fica aberta aos 2,2 s) e um print da abertura em círculo. Build ok. Commits e push na `main`.
 
 ## Próximo passo
 - Seguir a proposta de motion: 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.

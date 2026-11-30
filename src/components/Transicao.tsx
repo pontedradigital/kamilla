@@ -72,9 +72,19 @@ export default function Transicao() {
       window.scrollTo(0, 0);
       await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
 
-      // 2) explode: o logo cresce e some, e o furo no formato do logo abre a página nova
-      veu.style.setProperty("--furo", `${largura}px`);
-      const furo = { w: largura };
+      // 2) estouro em laranja: um círculo terracota nasce do centro do logo e toma a tela,
+      //    enquanto o logo cresce e some dentro dele (nunca ficam dois logos na tela).
+      // 3) com a tela toda laranja, a página nova aparece abrindo do centro num círculo.
+      const laranja = document.createElement("div");
+      laranja.className = "estouro";
+      camada.insertBefore(laranja, copia);
+      const raio = Math.hypot(vw, vh) / 2 + 20; // cobre até os cantos
+      const o = { r: 0, furo: 0 };
+      const pintar = () => {
+        laranja.style.clipPath = `circle(${o.r}px at 50% 50%)`;
+        laranja.style.setProperty("--furo", `${o.furo}px`);
+      };
+      pintar();
       const volta = gsap.timeline({
         onComplete: () => {
           camada.remove();
@@ -84,9 +94,10 @@ export default function Transicao() {
           ocupado = false;
         },
       });
-      volta.to(copia, { width: largura * 2.4, height: r.height * esc * 2.4, opacity: 0, left: cx - largura * 0.7, top: cy - r.height * esc * 0.7, duration: 0.45, ease: "power3.in" }, 0)
-        .to(furo, { w: Math.max(vw, vh) * 26, duration: 1.05, ease: "expo.in", onUpdate: () => veu.style.setProperty("--furo", `${furo.w}px`) }, 0.05)
-        .to(veu, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.85);
+      volta.to(copia, { width: largura * 1.8, height: r.height * esc * 1.8, left: cx - largura * 0.4, top: cy - r.height * esc * 0.4, opacity: 0, duration: 0.5, ease: "power2.in" }, 0)
+        .to(o, { r: raio, duration: 0.6, ease: "expo.in", onUpdate: pintar }, 0.05)
+        .set(veu, { opacity: 0 }, 0.66) // a tela já está toda laranja: o véu escuro sai por trás
+        .to(o, { furo: raio + 40, duration: 0.75, ease: "expo.inOut", onUpdate: pintar }, 0.78);
     };
 
     document.addEventListener("click", clique, true);
