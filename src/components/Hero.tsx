@@ -66,6 +66,7 @@ export default function Hero({ lang }: { lang: Lang }) {
             priority
             sizes="(max-width: 860px) 90vw, 36vw"
             className={s.photo}
+            data-prof="0.3"
           />
         </div>
       </div>

@@ -22,6 +22,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - 30/11/2026: cards do Selected Work cortados embaixo no desktop. Causa: o centro vinha do CSS `translate: -50% -50%`, que o GSAP converte em pixels e perde ao animar `y`. Agora o centro é feito pelo GSAP (`xPercent`/`yPercent`), e o card tem largura limitada pela altura da tela (`(72svh - 150px) * 1.33`) com o centro 28 px abaixo do meio.
 - 30/11/2026: `html { overflow-x: clip }` para os cacos da explosão não criarem rolagem lateral.
 - 30/11/2026: final da transição refeito a pedido do Heitor (o logo colorido sumia enquanto abria um furo com o formato do logo, e parecia "logo sobre logo"). Agora o logo vai ao centro, cresce e some dentro de um círculo terracota (`.estouro`, com `clip-path`) que toma a tela; com a tela toda laranja, a página nova abre do centro num círculo (máscara `radial-gradient` com `--furo`). Não há mais máscara com o formato do logo.
+- 30/11/2026: fase 4 do motion (`Reveal.tsx`, bloco "Fase 4"). (a) Títulos h1/h2 linha a linha: um divisor próprio (o GSAP 3.12 não traz SplitText) separa as palavras em máscaras (`.linha-fora` e `.linha-dentro` em `globals.css`), cada linha sobe um pouco depois da anterior, o `aria-label` guarda o texto inteiro e a limpeza devolve o HTML original. (b) Parallax: `data-prof` (foto do topo 0.3; Sobre: foto 0.35, helleboro 1.1, orquídea 0.8) e `data-zoom` na capa do projeto. (c) Seções saem de cena perdendo brilho e recuando; as que têm área presa (trabalhos, flores) ficam de fora, porque transform no pai quebra o pin. O fio passou a sair dos títulos para baixo, sem cruzar o texto.
 
 ## O que funcionou
 - Conversão com Pillow: WebP com qualidade 92 e método 6 (script em `converter.py`, na pasta temporária da conversa; a lógica está descrita aqui).
@@ -34,10 +35,10 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Logo borrado na transição: a cópia do logo crescia com `scale`, e o navegador esticava o desenho de 86 px da barra. Resolvido animando largura, altura e posição (`left`, `top`, `width`, `height`), para o SVG ser redesenhado nítido. Não usar `scale` para aumentar o logo.
 
 ## Última solicitação
-30/11/2026: (1) cards do Selected Work cortados no desktop, corrigidos; (2) partículas trocadas pelo fio de conexão; (3) transição sem "dois logos": estouro laranja e depois a página abre em círculo. Conferido: a sequência medida quadro a quadro (o logo some aos 1,4 s, a tela fica toda laranja aos 1,6 s, a página fica aberta aos 2,2 s) e um print da abertura em círculo. Build ok. Commits e push na `main`.
+30/11/2026: fase 4 (títulos linha a linha, parallax e saída das seções). Conferido: título do Sobre dividido em 10 palavras e assentado no lugar; zoom da capa do Copeland; saída de seção (opacidade 0,59 e recuo no meio da saída); home no celular sem rolagem lateral. Build ok. Commit e push na `main`. Com isso, as 4 fases da proposta de motion estão feitas.
 
 ## Próximo passo
-- Seguir a proposta de motion: 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
+- Proposta de motion concluída (fases 1 a 4). Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
 - O site tem rolagem lateral de uns 23 px no celular (largura da página 423 px numa tela de 400 px). O problema já existia antes desta fase. Descobrir qual elemento passa da tela.
 - Conferir o site publicado depois do deploy automático (se houver) e pedir o retorno da Kamilla sobre as imagens.
 - Os documentos dela têm 27 projetos, mas o site mostra 19. Faltam 8, que não têm imagens no repositório: Usave App, Usave Branding, Max Pinzuti, Pursuu, Soccer Art, Elisa Marchi, Kamilla Emilia (marca pessoal) e Yourmindz Dashboard. A Yourmindz está unida a Yourmindz Website. Para incluir, é preciso pedir as imagens à cliente.

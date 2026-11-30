@@ -58,7 +58,8 @@ export default function Fio() {
         const a = pts[i - 1], b = pts[i];
         const meio = (b.y - a.y);
         const largo = celular ? W - 14 : W * (i % 2 ? 0.93 : 0.78);
-        d += ` C ${largo} ${a.y + meio * 0.15}, ${largo} ${b.y - meio * 0.35}, ${b.x} ${b.y}`;
+        // sai do nó para baixo (sem cruzar o próprio título) e só depois abre para o lado
+        d += ` C ${a.x} ${a.y + meio * 0.5}, ${largo} ${b.y - meio * 0.55}, ${b.x} ${b.y}`;
       }
       trilho.setAttribute("d", d); fio.setAttribute("d", d);
       L = fio.getTotalLength();

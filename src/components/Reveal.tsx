@@ -26,7 +26,7 @@ export default function Reveal() {
         document.querySelectorAll<HTMLElement>("[data-reveal-group]").forEach((group) => {
           // só anima o que ainda está abaixo da tela, para não piscar o que já foi visto
           if (group.getBoundingClientRect().top < window.innerHeight * 0.85) return;
-          const items = group.querySelectorAll<HTMLElement>("[data-reveal]");
+          const items = Array.from(group.querySelectorAll<HTMLElement>("[data-reveal]")).filter((el) => !/^H[12]$/.test(el.tagName));
           if (!items.length) return;
           gsap.from(items, {
             y: 28,
@@ -45,8 +45,6 @@ export default function Reveal() {
           const cards = grade ? Array.from(grade.children).filter((c): c is HTMLAnchorElement => c.tagName === "A") : [];
           if (!grade || cards.length < 2) return;
           const celular = window.matchMedia("(max-width: 760px)").matches;
-          const titulo = sec.querySelector<HTMLElement>("h2");
-          if (titulo) gsap.fromTo(titulo, { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: titulo, start: "top 95%", end: "top 65%", scrub: 0.6 } });
 
           grade.setAttribute("data-spin-on", "");
           limpar.push(() => grade.removeAttribute("data-spin-on"));
@@ -147,8 +145,6 @@ export default function Reveal() {
         });
         // O que eu faço: cada serviço gira para dentro ao descer e para fora ao subir (spin scroll)
         document.querySelectorAll<HTMLElement>("[data-spin]").forEach((sec) => {
-          const titulo = sec.querySelector<HTMLElement>("[data-reveal]");
-          if (titulo) gsap.fromTo(titulo, { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: titulo, start: "top 95%", end: "top 65%", scrub: 0.6 } });
           sec.querySelectorAll<HTMLElement>("[data-spin-item]").forEach((li, i) => {
             const tl = gsap.timeline({ scrollTrigger: { trigger: li, start: "top bottom", end: "bottom top", scrub: 0.7 } });
             tl.fromTo(li, { rotationX: -75, y: 70, opacity: 0, transformOrigin: "50% 0%", transformPerspective: 900 }, { rotationX: 0, y: 0, opacity: 1, ease: "power3.out", duration: 0.4 })
@@ -291,6 +287,70 @@ export default function Reveal() {
           };
           Promise.all(imgs.map((im) => { im.loading = "eager"; return im.complete ? Promise.resolve() : new Promise((ok) => { im.addEventListener("load", ok, { once: true }); im.addEventListener("error", ok, { once: true }); }); })).then(() => { if (!cancelado) iniciar(); });
           limpar.push(() => { imgs.forEach((im) => (im.style.opacity = "")); discos.forEach((d) => (d.style.opacity = "")); });
+        });
+        // ── Fase 4 do motion ──
+        // a) Títulos linha a linha: cada palavra sobe por trás de uma máscara; palavras da mesma linha
+        //    entram juntas e cada linha um pouco depois da anterior. O texto original volta na limpeza.
+        document.querySelectorAll<HTMLElement>("#conteudo h1, #conteudo h2").forEach((h) => {
+          if (h.dataset.linhas) return;
+          const original = h.innerHTML;
+          h.dataset.linhas = "1";
+          h.setAttribute("aria-label", h.textContent?.replace(/\s+/g, " ").trim() ?? "");
+          const palavras: HTMLElement[] = [];
+          const quebrar = (no: Node) => {
+            Array.from(no.childNodes).forEach((filho) => {
+              if (filho.nodeType === Node.TEXT_NODE) {
+                const partes = (filho.textContent ?? "").split(/(\s+)/);
+                const frag = document.createDocumentFragment();
+                partes.forEach((p) => {
+                  if (!p) return;
+                  if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(" ")); return; }
+                  const fora = document.createElement("span");
+                  fora.className = "linha-fora"; fora.setAttribute("aria-hidden", "true");
+                  const dentro = document.createElement("span");
+                  dentro.className = "linha-dentro"; dentro.textContent = p;
+                  fora.appendChild(dentro); frag.appendChild(fora); palavras.push(dentro);
+                });
+                filho.replaceWith(frag);
+              } else if (filho.nodeType === Node.ELEMENT_NODE) quebrar(filho);
+            });
+          };
+          quebrar(h);
+          limpar.push(() => { h.innerHTML = original; delete h.dataset.linhas; h.removeAttribute("aria-label"); });
+          // agrupa por linha (mesma altura na tela)
+          const linhas: HTMLElement[][] = [];
+          let topo = -1;
+          palavras.forEach((p) => {
+            const t = Math.round((p.parentElement as HTMLElement).offsetTop);
+            if (t !== topo) { linhas.push([]); topo = t; }
+            linhas[linhas.length - 1].push(p);
+          });
+          const jaNaTela = h.getBoundingClientRect().top < window.innerHeight * 0.9;
+          const tl = gsap.timeline({ paused: !jaNaTela, delay: jaNaTela ? 0.15 : 0 });
+          linhas.forEach((l, i) => tl.fromTo(l, { yPercent: 110, rotate: 4 }, { yPercent: 0, rotate: 0, duration: 1, ease: "expo.out" }, i * 0.12));
+          if (!jaNaTela) ScrollTrigger.create({ trigger: h, start: "top 88%", once: true, onEnter: () => tl.play() });
+        });
+
+        // b) Parallax: elementos com data-prof andam em velocidades diferentes (profundidade);
+        //    data-zoom: a imagem de capa do projeto começa ampliada e assenta ao rolar.
+        document.querySelectorAll<HTMLElement>("[data-prof]").forEach((el) => {
+          const v = Number(el.dataset.prof) || 0.3;
+          gsap.fromTo(el, { y: 70 * v }, { y: -70 * v, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+        document.querySelectorAll<HTMLElement>("[data-zoom]").forEach((box) => {
+          const img = box.querySelector("img");
+          if (img) gsap.fromTo(img, { scale: 1.14, yPercent: -4 }, { scale: 1, yPercent: 4, ease: "none", scrollTrigger: { trigger: box, start: "top bottom", end: "bottom top", scrub: true } });
+        });
+
+        // c) Saída das seções: ao sair por cima, a seção perde brilho e recua um pouco.
+        //    Seções com área presa na tela (pin) ficam de fora: transform no pai quebra o pin.
+        document.querySelectorAll<HTMLElement>("#conteudo section").forEach((sec) => {
+          if (sec.querySelector("[data-works-grid], [data-pixel-flores]") || sec.closest("[data-works]")) return;
+          if (sec.offsetHeight < 200) return;
+          gsap.fromTo(sec, { opacity: 1, scale: 1, y: 0 }, {
+            opacity: 0.35, scale: 0.97, y: -30, ease: "none", transformOrigin: "50% 0%", immediateRender: false,
+            scrollTrigger: { trigger: sec, start: "bottom 45%", end: "bottom 5%", scrub: true },
+          });
         });
         document.querySelectorAll<HTMLElement>("[data-drift]").forEach((el) => {
           gsap.fromTo(el, { scale: 1.08 }, { scale: 1, ease: "none", scrollTrigger: { trigger: el, start: "top bottom", end: "bottom top", scrub: true } });

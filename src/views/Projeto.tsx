@@ -46,7 +46,7 @@ export default function Projeto({ base, lang }: { base: P; lang: Lang }) {
       </header>
 
       {primeira && (
-        <div className={s.hero}>
+        <div className={s.hero} data-zoom>
           <Image src={primeira.src} alt={`${p.nome}, ${t.primeira}`} width={primeira.w} height={primeira.h} sizes="100vw" priority />
         </div>
       )}

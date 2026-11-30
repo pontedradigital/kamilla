@@ -78,8 +78,8 @@ export default function Sobre({ lang }: { lang: Lang }) {
         <div className={s.retrato}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mil.svg" alt="" className={s.mil} width={243} height={250} />
-          <Image src="/img/kamilla-emilia-sobre.webp" alt={t.alt} width={1320} height={1650} priority sizes="(max-width: 900px) 80vw, 32vw" className={s.foto} />
-          <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={s.florFoto} sizes="16vw" />
+          <Image src="/img/kamilla-emilia-sobre.webp" alt={t.alt} width={1320} height={1650} priority sizes="(max-width: 900px) 80vw, 32vw" className={s.foto} data-prof="0.35" />
+          <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={s.florFoto} sizes="16vw" data-prof="1.1" />
         </div>
       </header>
 
@@ -101,7 +101,7 @@ export default function Sobre({ lang }: { lang: Lang }) {
         <p className={s.frase} data-reveal>{t.proposito[0]} <em>{t.proposito[1]}</em>.</p>
         <div className={s.orquidea} aria-hidden="true" data-reveal>
           <span className={s.disco} />
-          <Image src="/img/flores/orquidea.webp" alt="" width={699} height={996} className={s.orqImg} sizes="30vw" loading="lazy" />
+          <Image src="/img/flores/orquidea.webp" alt="" width={699} height={996} className={s.orqImg} sizes="30vw" loading="lazy" data-prof="0.8" />
         </div>
       </section>
 

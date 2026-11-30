@@ -102,3 +102,7 @@ button { font: inherit; color: inherit; }
 /* na explosão os cacos saem do card e voam pela tela */
 [data-works-grid][data-spin-on] > a > div:first-child { overflow: visible; background: transparent; }
 [data-works-grid][data-spin-on] > a > div:first-child [data-parallax] { overflow: hidden; border-radius: 6px; background: var(--surface); }
+
+/* ── Fase 4: títulos linha a linha (máscara por palavra) ── */
+.linha-fora { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.linha-dentro { display: inline-block; will-change: transform; }
