@@ -39,11 +39,12 @@ export default function Home({ lang }: { lang: Lang }) {
           <h2 id="t-trabalhos" className={s.h2} data-reveal>{t.selecionados}</h2>
           <Link href={href(lang, "/trabalhos")} className={s.more} data-reveal>{t.verTodos}</Link>
         </div>
-        <div className={s.workGrid}>
+        <div className={s.workGrid} data-works-grid>
           {destaques.map((p, i) => (
             <ProjectCard key={p.slug} p={p} lang={lang} eager={i < 2} />
           ))}
         </div>
+        <a href="#t-faco" className="pular-trabalhos" data-works-pular>{t.pular}</a>
       </section>
 
       <section className={`${s.section} wrap`} aria-labelledby="t-faco" data-spin>

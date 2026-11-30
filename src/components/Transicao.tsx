@@ -1,0 +1,96 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import { usePathname, useRouter } from "next/navigation";
+
+/**
+ * Transição entre páginas: ao clicar num link interno, a página some num véu escuro,
+ * o logo da barra vai grande para o centro, a rota troca, e o logo "explode":
+ * o véu ganha um furo no formato do logo que cresce até cobrir a tela,
+ * então a página nova aparece saindo de dentro das letras. No fim o logo volta à barra.
+ * Não roda com "reduzir movimento", com ?estatico, nem em clique com Ctrl/Cmd/nova aba.
+ */
+export default function Transicao() {
+  const router = useRouter();
+  const path = usePathname();
+  const chegou = useRef<(() => void) | null>(null);
+
+  // avisa a animação quando a rota nova já está na tela
+  useEffect(() => {
+    chegou.current?.();
+    chegou.current = null;
+  }, [path]);
+
+  useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("estatico")) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let ocupado = false;
+
+    const clique = async (e: MouseEvent) => {
+      if (ocupado || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("a");
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      const url = new URL(a.href, location.href);
+      if (url.origin !== location.origin) return;
+      if (url.pathname === location.pathname) return; // mesma página (âncoras, logo na home)
+      const logo = document.querySelector<HTMLImageElement>("header a img");
+      if (!logo) return;
+      // captura no documento, antes do <Link> do Next: senão ele troca a página na hora
+      e.preventDefault();
+      e.stopPropagation();
+      ocupado = true;
+      document.querySelectorAll("header details[open]").forEach((d) => d.removeAttribute("open"));
+
+      const { default: gsap } = await import("gsap");
+      const r = logo.getBoundingClientRect();
+      const camada = document.createElement("div");
+      camada.className = "transicao";
+      camada.setAttribute("aria-hidden", "true");
+      const veu = document.createElement("div");
+      veu.className = "veu";
+      const copia = logo.cloneNode() as HTMLImageElement;
+      copia.style.width = `${r.width}px`; copia.style.height = `${r.height}px`;
+      camada.append(veu, copia);
+      document.body.appendChild(camada);
+      logo.style.visibility = "hidden";
+
+      const vw = window.innerWidth, vh = window.innerHeight;
+      const largura = Math.min(vw * (vw < 760 ? 0.72 : 0.42), 720); // tamanho do logo no centro
+      const esc = largura / r.width;
+      const cx = (vw - largura) / 2, cy = (vh - r.height * esc) / 2;
+
+      // 1) a página sai (véu) e o logo vai grande para o centro
+      gsap.set(copia, { x: r.left, y: r.top });
+      const ida = gsap.timeline();
+      ida.to(veu, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0)
+        .to(copia, { x: cx, y: cy, scale: esc, duration: 0.7, ease: "expo.inOut" }, 0);
+      const trocou = new Promise<void>((ok) => { chegou.current = ok; });
+      await ida;
+      router.push(url.pathname + url.search + url.hash);
+      await Promise.race([trocou, new Promise((ok) => setTimeout(ok, 4000))]);
+      window.scrollTo(0, 0);
+      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+
+      // 2) explode: o logo cresce e some, e o furo no formato do logo abre a página nova
+      veu.style.setProperty("--furo", `${largura}px`);
+      const furo = { w: largura };
+      const volta = gsap.timeline({
+        onComplete: () => {
+          camada.remove();
+          const novo = document.querySelector<HTMLImageElement>("header a img");
+          if (novo) { novo.style.visibility = ""; gsap.fromTo(novo, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)", clearProps: "all" }); }
+          logo.style.visibility = "";
+          ocupado = false;
+        },
+      });
+      volta.to(copia, { scale: esc * 2.4, opacity: 0, x: cx - largura * 0.7, y: cy - r.height * esc * 0.7, duration: 0.45, ease: "power3.in" }, 0)
+        .to(furo, { w: Math.max(vw, vh) * 26, duration: 1.05, ease: "expo.in", onUpdate: () => veu.style.setProperty("--furo", `${furo.w}px`) }, 0.05)
+        .to(veu, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.85);
+    };
+
+    document.addEventListener("click", clique, true);
+    return () => document.removeEventListener("click", clique, true);
+  }, [router]);
+
+  return null;
+}

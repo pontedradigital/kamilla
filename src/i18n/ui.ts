@@ -25,6 +25,7 @@ export const UI = {
     },
     home: {
       selecionados: "Trabalhos selecionados",
+      pular: "Pular trabalhos",
       verTodos: "Ver os 19 projetos",
       faco: "O que eu faço",
       servicos: [
@@ -62,6 +63,7 @@ export const UI = {
     },
     home: {
       selecionados: "Selected work",
+      pular: "Skip work",
       verTodos: "See all 19 projects",
       faco: "What I do",
       servicos: [

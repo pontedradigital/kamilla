@@ -37,20 +37,113 @@ export default function Reveal() {
             scrollTrigger: { trigger: group, start: "top 82%", once: true },
           });
         });
-        // Trabalhos: cada projeto entra subindo, fica, e sai sumindo para cima; volta ao rolar para cima (scrub)
+        // Trabalhos selecionados (fase 2 do motion): spin scroll. A grade fica presa na tela e mostra um projeto por vez:
+        // entra girando em 3D, trava para leitura e explode em cacos enquanto o próximo entra por trás.
+        // Cada projeto ocupa ~70% de uma tela de rolagem; há contador e link para pular a seção.
         document.querySelectorAll<HTMLElement>("[data-works]").forEach((sec) => {
-          sec.querySelectorAll<HTMLElement>("[data-reveal]").forEach((el) => {
-            if (el.querySelector("[data-parallax]")) return;
-            gsap.fromTo(el, { y: 40, opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: el, start: "top 95%", end: "top 70%", scrub: 0.6 } });
+          const grade = sec.querySelector<HTMLElement>("[data-works-grid]");
+          const cards = grade ? Array.from(grade.children).filter((c): c is HTMLAnchorElement => c.tagName === "A") : [];
+          if (!grade || cards.length < 2) return;
+          const celular = window.matchMedia("(max-width: 760px)").matches;
+          const titulo = sec.querySelector<HTMLElement>("h2");
+          if (titulo) gsap.fromTo(titulo, { y: 50, opacity: 0 }, { y: 0, opacity: 1, ease: "none", scrollTrigger: { trigger: titulo, start: "top 95%", end: "top 65%", scrub: 0.6 } });
+
+          grade.setAttribute("data-spin-on", "");
+          limpar.push(() => grade.removeAttribute("data-spin-on"));
+          const n = cards.length;
+          // contador "01 / 06" e link de pular dentro da área presa (criados aqui, fora do React)
+          const contador = document.createElement("div");
+          contador.className = "contador";
+          contador.setAttribute("aria-hidden", "true");
+          grade.appendChild(contador);
+          const original = sec.querySelector<HTMLAnchorElement>("[data-works-pular]");
+          const pular = document.createElement("a");
+          pular.className = "pular-clone"; pular.href = original?.getAttribute("href") ?? "#";
+          pular.textContent = original?.textContent ?? "";
+          grade.appendChild(pular);
+          limpar.push(() => { contador.remove(); pular.remove(); });
+          const marcar = (i: number) => { contador.innerHTML = `<b>${String(i + 1).padStart(2, "0")}</b> / ${String(n).padStart(2, "0")}`; };
+          marcar(0);
+
+          // cacos: a capa de cada projeto cortada em blocos (fundo com a própria imagem), escondidos até a explosão
+          const COL = celular ? 4 : 6, LIN = celular ? 3 : 4;
+          const cacosPorCard = cards.map((card) => {
+            const media = card.firstElementChild as HTMLElement;
+            const img = card.querySelector("img");
+            const camada = document.createElement("div");
+            camada.className = "cacos";
+            const url = img?.currentSrc || img?.src || "";
+            const lista: HTMLElement[] = [];
+            for (let l = 0; l < LIN; l++) for (let c = 0; c < COL; c++) {
+              const b = document.createElement("i");
+              b.style.cssText = `left:${(c * 100) / COL}%;top:${(l * 100) / LIN}%;width:${100 / COL + 0.2}%;height:${100 / LIN + 0.2}%;` +
+                `background-image:url("${url}");background-size:${COL * 100}% auto;background-position:${(c / (COL - 1)) * 100}% 0;`;
+              b.dataset.l = String(l); b.dataset.c = String(c);
+              camada.appendChild(b); lista.push(b);
+            }
+            media.style.position = "relative";
+            media.appendChild(camada);
+            limpar.push(() => { camada.remove(); media.style.position = ""; });
+            return { media, lista };
           });
-          Array.from(sec.querySelectorAll<HTMLElement>("[data-parallax]")).map((m) => m.closest<HTMLElement>("[data-reveal]")!).forEach((card, i) => {
-            const tl = gsap.timeline({ scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: 0.8 } });
-            tl.fromTo(card, { y: 160, opacity: 0, scale: 0.92, rotate: i % 2 ? 1.5 : -1.5 }, { y: 0, opacity: 1, scale: 1, rotate: 0, ease: "power2.out", duration: 0.38 })
-              .to(card, { duration: 0.37 })
-              .to(card, { y: -90, opacity: 0, scale: 0.95, ease: "power2.in", duration: 0.25 });
-            const inner = card.querySelector<HTMLElement>("[data-parallax]");
-            if (inner) gsap.fromTo(inner, { yPercent: -7, scale: 1.16 }, { yPercent: 7, scale: 1.16, ease: "none", scrollTrigger: { trigger: card, start: "top bottom", end: "bottom top", scrub: true } });
+          // a imagem usa object-position "top": os cacos seguem a mesma altura que aparece no card
+          const ajustarCacos = () => cacosPorCard.forEach(({ media, lista }, k) => {
+            const img = cards[k].querySelector("img");
+            if (!img?.naturalWidth) return;
+            const W = media.clientWidth, H = media.clientHeight;
+            const altura = (img.naturalHeight / img.naturalWidth) * W; // altura da imagem na largura do card
+            lista.forEach((b) => {
+              const l = Number(b.dataset.l), c = Number(b.dataset.c);
+              b.style.backgroundSize = `${W}px ${altura}px`;
+              b.style.backgroundPosition = `${-(c * W) / COL}px ${-(l * H) / LIN}px`;
+            });
           });
+
+          const tl = gsap.timeline({ defaults: { ease: "none" } });
+          cards.forEach((card, i) => {
+            const t0 = i; // cada projeto ocupa 1 unidade da linha do tempo
+            const lado = i % 2 ? 1 : -1;
+            gsap.set(card, { opacity: i === 0 ? 1 : 0, zIndex: n - i });
+            if (i > 0) {
+              tl.fromTo(card, { opacity: 0, scale: 0.62, rotationY: 38 * lado, rotationZ: -4 * lado, y: 90, transformPerspective: 1400 },
+                { opacity: 1, scale: 1, rotationY: 0, rotationZ: 0, y: 0, ease: "power3.out", duration: 0.42 }, t0 - 0.12);
+            }
+            if (i === n - 1) return; // o último fica: a seção solta e a página segue
+            const { media, lista } = cacosPorCard[i];
+            const meta = Array.from(card.children).slice(1) as HTMLElement[];
+            const tx = t0 + 0.62; // momento da explosão
+            tl.set(media.querySelector("[data-parallax]"), { opacity: 1 }, tx - 0.001)
+              .set(lista, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 1 }, tx - 0.001)
+              .set(media.querySelector("[data-parallax]"), { opacity: 0 }, tx)
+              .to(meta, { opacity: 0, y: -16, duration: 0.12 }, tx)
+              .to(lista, {
+                x: (k) => (Number(lista[k].dataset.c) - (COL - 1) / 2) * (celular ? 40 : 170) + gsap.utils.random(-80, 80),
+                y: (k) => (Number(lista[k].dataset.l) - (LIN - 1) / 2) * (celular ? 60 : 160) + gsap.utils.random(-90, 60),
+                rotation: () => gsap.utils.random(-160, 160),
+                scale: () => gsap.utils.random(0.25, 0.7),
+                opacity: 0,
+                ease: "power2.out",
+                duration: 0.38,
+                stagger: { each: 0.004, from: "center" },
+              }, tx)
+              .set(card, { pointerEvents: "none" }, tx + 0.05)
+              .set(card, { opacity: 0 }, tx + 0.4);
+          });
+
+          const passo = celular ? 0.6 : 0.7; // telas de rolagem por projeto
+          const gatilho = ScrollTrigger.create({
+            trigger: grade, start: "center center", end: () => `+=${window.innerHeight * passo * (n - 1)}`,
+            pin: true, scrub: 0.6, animation: tl, invalidateOnRefresh: true,
+            onRefresh: ajustarCacos,
+            onUpdate: (st) => marcar(Math.min(n - 1, Math.floor(st.progress * (n - 1) + 0.35))),
+          });
+          ajustarCacos();
+          limpar.push(() => { gatilho.kill(true); tl.kill(); gsap.set(cards, { clearProps: "all" }); });
+          // teclado: ao focar um projeto escondido, a rolagem vai até ele
+          cards.forEach((card, i) => card.addEventListener("focus", () => {
+            const alvo = gatilho.start + (gatilho.end - gatilho.start) * (i / (n - 1));
+            window.scrollTo({ top: alvo });
+          }));
         });
         // O que eu faço: cada serviço gira para dentro ao descer e para fora ao subir (spin scroll)
         document.querySelectorAll<HTMLElement>("[data-spin]").forEach((sec) => {

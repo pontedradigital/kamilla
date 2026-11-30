@@ -60,3 +60,44 @@ button { font: inherit; color: inherit; }
 }
 
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* ── Motion fase 2: Selected Work em spin scroll ──
+   Só vale quando o script liga o modo (data-spin-on); sem JS ou com "reduzir movimento" fica a grade normal. */
+.pular-trabalhos { display: none; }
+[data-works-grid][data-spin-on] {
+  display: block; position: relative; height: min(84svh, 860px); margin-top: 24px;
+  perspective: 1400px;
+}
+[data-works-grid][data-spin-on] > a:not(.pular-clone) {
+  position: absolute; left: 50%; top: 46%; width: min(860px, 78vw, (80svh - 120px) * 1.33); margin: 0 !important;
+  translate: -50% -50%; will-change: transform, opacity;
+}
+[data-works-grid][data-spin-on] .contador {
+  position: absolute; left: 0; bottom: 4px; font-size: 14px; letter-spacing: .12em; color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+[data-works-grid][data-spin-on] .contador b { color: var(--ink); font-weight: 400; }
+[data-works-grid][data-spin-on] .cacos { position: absolute; inset: 0; pointer-events: none; }
+[data-works-grid][data-spin-on] .cacos i { position: absolute; display: block; background-repeat: no-repeat; opacity: 0; will-change: transform, opacity; }
+.pular-clone { display: none; }
+[data-works-grid][data-spin-on] .pular-clone {
+  display: block; position: absolute; right: 0; bottom: 0; z-index: 3;
+  font-size: 14px; color: var(--soft); text-decoration: underline; text-underline-offset: 4px;
+}
+@media (max-width: 760px) {
+  [data-works-grid][data-spin-on] { height: min(78svh, 640px); }
+  [data-works-grid][data-spin-on] > a:not(.pular-clone) { width: 88vw; top: 44%; }
+}
+
+/* ── Transição entre páginas: o logo vai ao centro, explode e a página nova sai de dentro das letras ── */
+.transicao { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
+.transicao .veu {
+  position: absolute; inset: 0; background: var(--bg); opacity: 0;
+  -webkit-mask: url(/img/logo-escuro.svg) center / var(--furo, 0px) auto no-repeat, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: url(/img/logo-escuro.svg) center / var(--furo, 0px) auto no-repeat exclude, linear-gradient(#000 0 0);
+}
+.transicao img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+/* na explosão os cacos saem do card e voam pela tela */
+[data-works-grid][data-spin-on] > a > div:first-child { overflow: visible; background: transparent; }
+[data-works-grid][data-spin-on] > a > div:first-child [data-parallax] { overflow: hidden; border-radius: 6px; background: var(--surface); }
