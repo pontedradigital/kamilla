@@ -5,17 +5,36 @@ import Icone, { type NomeIcone } from "@/components/Icone";
 import ProjectCard from "@/components/ProjectCard";
 import { destaques } from "@/data/projetos";
 import { UI, href, type Lang } from "@/i18n/ui";
+import { SITE } from "@/i18n/meta";
 import s from "./secoes.module.css";
 
 const ICONES: NomeIcone[] = ["produto", "sistemas", "direcao", "web", "branding", "ia"];
 
 export default function Home({ lang }: { lang: Lang }) {
   const t = UI[lang].home;
+  const en = lang === "en";
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: "Kamilla Emilia", inLanguage: en ? "en" : "pt-BR", publisher: { "@id": `${SITE}/#pessoa` } },
+      {
+        "@type": "Person", "@id": `${SITE}/#pessoa`, name: "Kamilla Emilia", url: SITE, image: `${SITE}/img/kamilla-emilia.jpg`,
+        jobTitle: en ? "Art Director and Senior UX/UI Designer" : "Art Director e Designer UX/UI Sênior",
+        address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
+        knowsAbout: ["Product design", "Design systems", "Art direction", "Web design", "Branding", "UX/UI", "Figma"],
+      },
+      {
+        "@type": "ItemList", name: en ? "Selected work" : "Trabalhos selecionados",
+        itemListElement: destaques.map((p, i) => ({ "@type": "ListItem", position: i + 1, name: p.nome, url: `${SITE}${href(lang, `/trabalhos/${p.slug}`)}` })),
+      },
+    ],
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
       <Hero lang={lang} />
 
-      <section id="trabalhos" className={`${s.section} wrap`} aria-labelledby="t-trabalhos" data-reveal-group>
+      <section id="trabalhos" className={`${s.section} wrap`} aria-labelledby="t-trabalhos" data-works>
         <div className={s.head}>
           <h2 id="t-trabalhos" className={s.h2} data-reveal>{t.selecionados}</h2>
           <Link href={href(lang, "/trabalhos")} className={s.more} data-reveal>{t.verTodos}</Link>
@@ -27,12 +46,12 @@ export default function Home({ lang }: { lang: Lang }) {
         </div>
       </section>
 
-      <section className={`${s.section} wrap`} aria-labelledby="t-faco" data-reveal-group>
+      <section className={`${s.section} wrap`} aria-labelledby="t-faco" data-spin>
         <h2 id="t-faco" className={s.h2} data-reveal>{t.faco}</h2>
         <ul className={s.services}>
           {t.servicos.map(([titulo, d], i) => (
-            <li key={titulo} data-reveal>
-              <Icone nome={ICONES[i]} tamanho={40} className={s.icon} />
+            <li key={titulo} data-spin-item>
+              <span className={s.icon} data-spin-icon><Icone nome={ICONES[i]} tamanho={40} /></span>
               <h3 className={s.h3}>{titulo}</h3>
               <p>{d}</p>
             </li>

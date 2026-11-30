@@ -1,18 +1,30 @@
 import type { Metadata } from "next";
 import { href, type Lang } from "./ui";
 
-export const SITE = "https://kamillaemilia.com";
+/** Domínio oficial. Enquanto o domínio não estiver ligado, defina NEXT_PUBLIC_SITE_URL na Vercel. */
+export const SITE = (process.env.NEXT_PUBLIC_SITE_URL || "https://kamillaemilia.com").replace(/\/$/, "");
+
+const KEYWORDS = {
+  pt: ["Kamilla Emilia", "Art Director", "Designer UX/UI", "Designer UX/UI São Paulo", "Product Designer", "Design System", "Direção de arte", "Web design", "Branding", "Portfólio de design"],
+  en: ["Kamilla Emilia", "Art Director", "UX/UI Designer", "UX/UI Designer São Paulo", "Product Designer", "Design System", "Art direction", "Web design", "Branding", "Design portfolio"],
+};
 
 /** Metadados com canonical e alternância PT/EN (hreflang). `path` é o caminho em português. */
 export function meta(lang: Lang, path: string, title: string, description: string, extra: Metadata = {}): Metadata {
   return {
     title,
     description,
+    keywords: KEYWORDS[lang],
+    authors: [{ name: "Kamilla Emilia", url: SITE }],
+    creator: "Kamilla Emilia",
+    publisher: "Kamilla Emilia",
+    robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+    twitter: { card: "summary_large_image", title, description },
     alternates: {
       canonical: href(lang, path),
       languages: { "pt-BR": path, en: href("en", path), "x-default": path },
     },
-    openGraph: { title, description, locale: lang === "en" ? "en_US" : "pt_BR", type: "website", ...(extra.openGraph ?? {}) },
+    openGraph: { title, description, locale: lang === "en" ? "en_US" : "pt_BR", type: "website", siteName: "Kamilla Emilia", url: href(lang, path), ...(extra.openGraph ?? {}) },
     ...extra,
   };
 }

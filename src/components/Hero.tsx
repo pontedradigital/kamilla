@@ -36,6 +36,7 @@ export default function Hero({ lang }: { lang: Lang }) {
         <span className={s.wordBox}>
           <span className={s.word} style={{ "--i": words.length + turnWords.length } as CSSProperties}>.</span>
         </span>
+        <span className="sr-only">{lang === "en" ? " Kamilla Emilia, Art Director and UX/UI Designer in São Paulo" : " Kamilla Emilia, Art Director e Designer UX/UI em São Paulo"}</span>
       </h1>
 
       <div className={s.grid}>

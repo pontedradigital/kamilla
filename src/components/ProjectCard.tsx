@@ -12,6 +12,7 @@ export default function ProjectCard({ p: base, lang, eager = false, nivel = 3 }:
   return (
     <Link href={href(lang, `/trabalhos/${p.slug}`)} className={s.card} data-reveal>
       <div className={s.media}>
+        <div className={s.parallax} data-parallax>
         <Image
           src={p.capa.src}
           alt={`${p.nome}: ${p.linha}`}
@@ -21,6 +22,7 @@ export default function ProjectCard({ p: base, lang, eager = false, nivel = 3 }:
           className={s.img}
           priority={eager}
         />
+        </div>
       </div>
       <div className={s.meta}>
         <H className={s.name}>{p.nome}</H>
