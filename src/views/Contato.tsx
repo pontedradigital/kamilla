@@ -5,13 +5,15 @@ import s from "./paginas.module.css";
 const T = {
   pt: { h1: ["Vamos", "conversar", "?"], lead: "Me conte do seu projeto ou da vaga. Respondo por e-mail ou WhatsApp.", email: "E-mail" },
   en: { h1: ["Let’s", "talk", "."], lead: "Tell me about your project or the role. I reply by email or WhatsApp.", email: "Email" },
+  it: { h1: ["Parliamo del tuo", "progetto", "?"], lead: "Raccontami il tuo progetto o la posizione. Rispondo via e-mail o WhatsApp.", email: "E-mail" },
+  es: { h1: ["¿Hablamos de tu", "proyecto", "?"], lead: "Cuéntame sobre tu proyecto o la vacante. Respondo por correo electrónico o WhatsApp.", email: "Correo" },
 };
 
 export default function Contato({ lang }: { lang: Lang }) {
   const t = T[lang];
   const itens: [string, string, string][] = [
     [t.email, CONTATO.email, `mailto:${CONTATO.email}`],
-    ["WhatsApp", lang === "en" ? "+55 11 95871-5455" : CONTATO.whatsappTexto, whatsapp(lang)],
+    ["WhatsApp", lang !== "pt" ? "+55 11 95871-5455" : CONTATO.whatsappTexto, whatsapp(lang)],
     ["LinkedIn", "kamilla-emilia", CONTATO.linkedin],
   ];
   return (

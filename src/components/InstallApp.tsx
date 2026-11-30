@@ -8,6 +8,8 @@ type BIP = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome:
 const T = {
   pt: { btn: "Instalar app", ios: "No iPhone: Compartilhar, depois Adicionar à Tela de Início." },
   en: { btn: "Install app", ios: "On iPhone: Share, then Add to Home Screen." },
+  it: { btn: "Installa l’app", ios: "Su iPhone: Condividi, poi Aggiungi alla schermata Home." },
+  es: { btn: "Instalar app", ios: "En iPhone: Compartir y luego Agregar a inicio." },
 };
 
 /** Botão de instalar: aparece no Android e no computador quando o navegador oferece; no iPhone mostra a instrução. */

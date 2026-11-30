@@ -45,3 +45,22 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Conferir o site publicado depois do deploy automático (se houver) e pedir o retorno da Kamilla sobre as imagens.
 - Os documentos dela têm 27 projetos, mas o site mostra 19. Faltam 8, que não têm imagens no repositório: Usave App, Usave Branding, Max Pinzuti, Pursuu, Soccer Art, Elisa Marchi, Kamilla Emilia (marca pessoal) e Yourmindz Dashboard. A Yourmindz está unida a Yourmindz Website. Para incluir, é preciso pedir as imagens à cliente.
 - O texto do júri do MCB agora vai inteiro, como no documento, inclusive a parte sobre os outros autores. Confirmar com a Kamilla se ela quer manter.
+
+
+## Atualização 30/11/2026: versões em italiano e espanhol
+- **Pedido:** criar as versões do site em italiano e espanhol, com pesquisa de termos.
+- **Feito:**
+  - Rotas novas `/it` e `/es`, cópias de `/en`.
+  - O tipo `Lang` agora tem pt, en, it e es.
+  - Textos de interface ficam em `src/i18n/ui.ts`; os projetos, em `src/data/projetos-intl.ts`.
+  - Sobre, Contato, Privacidade, botão de instalar o app e mensagem do WhatsApp também têm IT e ES.
+  - Seletor PT · EN · IT · ES no topo, hreflang e sitemap para os 4 idiomas, locale it_IT e es_ES.
+- **Critério das traduções:**
+  - Partem do texto revisado em PT e EN.
+  - No italiano ficam os termos de mercado em inglês: design system, dashboard, UX/UI Designer, Art Director.
+  - No espanhol usam-se as formas correntes: "directora de arte", "diseñadora UX/UI", "sistemas de diseño", "diseño web".
+  - Projeto ou campo sem tradução IT/ES cai no inglês.
+- **Conferido:** build ok; `/it/trabalhos/copeland` e `/es/sobre` no navegador (desktop e celular 375 px, sem rolagem lateral).
+- **Próximo passo:**
+  - Pedir à Kamilla (que fala italiano e espanhol) uma revisão rápida dos textos IT/ES, principalmente do parecer do júri do MCB, que é tradução livre.
+  - Conferir os idiomas no site publicado.

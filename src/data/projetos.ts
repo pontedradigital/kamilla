@@ -1,4 +1,5 @@
 import imagens from "./imagens.json";
+import { IT, ES, ESCOPO_INTL } from "./projetos-intl";
 
 export type Imagem = { src: string; w: number; h: number };
 export type Tipo = "UX/UI" | "Web" | "Branding";
@@ -472,10 +473,15 @@ const ESCOPO_EN: Record<string, string> = {
 export const projetos: Projeto[] = dados.map((d) => ({ ...d, ...img[d.slug] }));
 
 /** Projeto no idioma pedido (o inglês cai no português onde faltar tradução). */
-export function local(p: Projeto, lang: "pt" | "en"): Projeto {
+export function local(p: Projeto, lang: "pt" | "en" | "it" | "es"): Projeto {
   if (lang === "pt") return p;
-  const t = EN[p.slug] ?? {};
-  return { ...p, ...t, escopo: t.escopo ?? ESCOPO_EN[p.escopo] ?? p.escopo };
+  if (lang === "en") {
+    const t = EN[p.slug] ?? {};
+    return { ...p, ...t, escopo: t.escopo ?? ESCOPO_EN[p.escopo] ?? p.escopo };
+  }
+  const t = (lang === "it" ? IT : ES)[p.slug] ?? {};
+  const base = { ...p, ...(EN[p.slug] ?? {}) }; // o que não tiver tradução cai no inglês
+  return { ...base, ...t, escopo: t.escopo ?? ESCOPO_INTL[lang][p.escopo] ?? base.escopo };
 }
 
 export const destaques = ["satoshi-art", "copeland", "artic-shelf", "yourmindz", "winter-bears", "allura"]

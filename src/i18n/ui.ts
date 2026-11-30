@@ -1,12 +1,16 @@
-export type Lang = "pt" | "en";
+export type Lang = "pt" | "en" | "it" | "es";
+export const IDIOMAS: Lang[] = ["pt", "en", "it", "es"];
+/** Código para hreflang e atributo lang. */
+export const HREFLANG: Record<Lang, string> = { pt: "pt-BR", en: "en", it: "it", es: "es" };
 
-/** Prefixa o caminho com /en quando o idioma é inglês. */
-export const href = (lang: Lang, path: string) => (lang === "en" ? (path === "/" ? "/en" : `/en${path}`) : path);
+/** Prefixa o caminho com /en, /it ou /es (o português fica sem prefixo). */
+export const href = (lang: Lang, path: string) => (lang === "pt" ? path : path === "/" ? `/${lang}` : `/${lang}${path}`);
 
-/** Caminho equivalente no outro idioma. */
-export const outroIdioma = (path: string): { pt: string; en: string } => {
-  const semEn = path === "/en" ? "/" : path.startsWith("/en/") ? path.slice(3) : path;
-  return { pt: semEn, en: semEn === "/" ? "/en" : `/en${semEn}` };
+/** Caminho equivalente em cada idioma. */
+export const outroIdioma = (path: string): Record<Lang, string> => {
+  const m = path.match(/^\/(en|it|es)(\/.*)?$/);
+  const base = m ? m[2] || "/" : path;
+  return { pt: base, en: href("en", base), it: href("it", base), es: href("es", base) };
 };
 
 export const UI = {
@@ -85,6 +89,82 @@ export const UI = {
       todos: "All", filtrar: "Filter projects by type", projetos: "projects",
     },
     projeto: { escopo: "Scope", funcao: "Role", cliente: "Client", ano: "Year", visao: "Overview", desafio: "Challenge", abordagem: "Approach", resultado: "Outcome", mais: "More projects", verTodos: "See all", primeira: "first project image", imagem: "image", de: "of", parceria: "Want to work together?", parceriaTexto: "If you like what you see and want to work together, get in touch!" },
+  },
+  it: {
+    skip: "Vai al contenuto",
+    role: "Art Director e UX/UI Designer",
+    brandLabel: "Kamilla Emilia, home page",
+    nav: { trabalhos: "Lavori", sobre: "Chi sono", contato: "Contatti", fale: "Scrivimi", menu: "Menu", abrirMenu: "Apri il menu", principal: "Principale", idioma: "Lingua" },
+    hero: {
+      start: "Aiuto i brand a distinguersi nel",
+      turn: "mondo digitale",
+      meta: [["Sede", "San Paolo, Brasile"], ["Focus", "Art Director · UX/UI Designer"], ["Lingue", "Portoghese, italiano, inglese e spagnolo"]],
+      intro: "Senior UX/UI Designer con 10 anni di esperienza. Oggi mi occupo di design system, plugin e automazioni con l’IA nel progetto Johnson & Johnson LATAM, in Globant.",
+      cta: "Guarda i lavori",
+      alt: "Kamilla Emilia seduta su una sedia con il portatile sulle ginocchia, sorridente",
+    },
+    home: {
+      selecionados: "Lavori selezionati",
+      pular: "Salta i lavori",
+      verTodos: "Guarda tutti i 19 progetti",
+      faco: "Cosa faccio",
+      servicos: [
+        ["Product design", "Ricerca, architettura dell’informazione, customer journey, flussi, wireframe e prototipi, fino all’interfaccia pronta per lo sviluppo."],
+        ["Design system", "Creazione, documentazione, manutenzione e gestione dei componenti in Figma, per il team di design e per chi sviluppa."],
+        ["Art direction", "Coerenza visiva tra materiali e progetti, con guida e feedback al team di design."],
+        ["Web design", "Siti creativi e incentrati sull’esperienza, realizzati in WordPress e Duda."],
+        ["Branding", "Identità visiva, materiali grafici, packaging, campagne digitali e stampa."],
+        ["IA e automazione", "Plugin e automazioni per Figma e per il flusso di lavoro del team, che eliminano le attività ripetitive."],
+      ],
+      cta1: "Hai un progetto in mente?",
+      cta2: "Parliamone.",
+    },
+    footer: { juntos: "Lavoriamo insieme", feito: "Progettato e realizzato da Kamilla Emilia", cidade: "San Paolo, Brasile", privacidade: "Privacy", redes: "Social" },
+    work: {
+      title: "Lavori · Kamilla Emilia",
+      desc: "19 progetti di prodotto, web e brand di Kamilla Emilia: UX/UI, design system, siti web, e-commerce e branding.",
+      h1a: "Progetti di prodotto, web e", h1b: "brand",
+      todos: "Tutti", filtrar: "Filtra i progetti per tipo", projetos: "progetti",
+    },
+    projeto: { escopo: "Ambito", funcao: "Ruolo", cliente: "Cliente", ano: "Anno", visao: "Panoramica", desafio: "Sfida", abordagem: "Approccio", resultado: "Risultato", mais: "Altri progetti", verTodos: "Vedi tutti", primeira: "prima immagine del progetto", imagem: "immagine", de: "di", parceria: "Vuoi collaborare?", parceriaTexto: "Se ti è piaciuto quello che hai visto e vuoi collaborare, scrivimi!" },
+  },
+  es: {
+    skip: "Ir al contenido",
+    role: "Directora de arte y diseñadora UX/UI",
+    brandLabel: "Kamilla Emilia, inicio",
+    nav: { trabalhos: "Proyectos", sobre: "Sobre mí", contato: "Contacto", fale: "Escríbeme", menu: "Menú", abrirMenu: "Abrir menú", principal: "Principal", idioma: "Idioma" },
+    hero: {
+      start: "Ayudo a las marcas a destacar en el",
+      turn: "mundo digital",
+      meta: [["Base", "São Paulo, Brasil"], ["Enfoque", "Directora de arte · Diseñadora UX/UI"], ["Idiomas", "Portugués, italiano, inglés y español"]],
+      intro: "Diseñadora UX/UI sénior con 10 años de experiencia. Hoy me ocupo de sistemas de diseño, plugins y automatizaciones con IA en el proyecto Johnson & Johnson LATAM, en Globant.",
+      cta: "Ver proyectos",
+      alt: "Kamilla Emilia sentada en una silla con el portátil en el regazo, sonriendo",
+    },
+    home: {
+      selecionados: "Proyectos destacados",
+      pular: "Saltar proyectos",
+      verTodos: "Ver los 19 proyectos",
+      faco: "Qué hago",
+      servicos: [
+        ["Diseño de producto", "Investigación, arquitectura de la información, journeys, flujos, wireframes y prototipos, hasta la interfaz lista para desarrollo."],
+        ["Sistemas de diseño", "Creación, documentación, mantenimiento y gestión de componentes en Figma, para el equipo de diseño y para quien desarrolla."],
+        ["Dirección de arte", "Coherencia visual entre piezas y proyectos, con orientación y feedback para el equipo de diseño."],
+        ["Diseño web", "Sitios creativos y centrados en la experiencia, implementados en WordPress y Duda."],
+        ["Branding", "Identidad visual, materiales gráficos, packaging, campañas digitales e impresos."],
+        ["IA y automatización", "Plugins y automatizaciones para Figma y para el flujo del equipo, que quitan del camino el trabajo repetitivo."],
+      ],
+      cta1: "¿Tienes un proyecto en mente?",
+      cta2: "Hablemos.",
+    },
+    footer: { juntos: "Trabajemos juntos", feito: "Diseñado y desarrollado por Kamilla Emilia", cidade: "São Paulo, Brasil", privacidade: "Privacidad", redes: "Redes" },
+    work: {
+      title: "Proyectos · Kamilla Emilia",
+      desc: "19 proyectos de producto, web y marca de Kamilla Emilia: UX/UI, sistemas de diseño, sitios web, e-commerce y branding.",
+      h1a: "Proyectos de producto, web y", h1b: "marca",
+      todos: "Todos", filtrar: "Filtrar proyectos por tipo", projetos: "proyectos",
+    },
+    projeto: { escopo: "Alcance", funcao: "Rol", cliente: "Cliente", ano: "Año", visao: "Resumen", desafio: "Desafío", abordagem: "Enfoque", resultado: "Resultado", mais: "Más proyectos", verTodos: "Ver todos", primeira: "primera imagen del proyecto", imagem: "imagen", de: "de", parceria: "¿Quieres que trabajemos juntos?", parceriaTexto: "Si te gustó lo que viste y quieres que trabajemos juntos, ¡escríbeme!" },
   },
 } as const;
 

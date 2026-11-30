@@ -14,6 +14,8 @@ export const CONTATO = {
 const MSG_WHATS = {
   pt: "Oi Kamilla, estava navegando no seu site e adorei seu portfólio. Queria conversar com você.",
   en: "Hi Kamilla, I was browsing your website and loved your portfolio. I'd like to talk with you.",
+  it: "Ciao Kamilla, stavo navigando sul tuo sito e il tuo portfolio mi è piaciuto molto. Vorrei parlare con te.",
+  es: "Hola Kamilla, estaba navegando por tu sitio y me encantó tu portafolio. Me gustaría hablar contigo.",
 };
 export const whatsapp = (lang: Lang) => `${CONTATO.whatsapp}?text=${encodeURIComponent(MSG_WHATS[lang])}`;
 
