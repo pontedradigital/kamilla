@@ -78,8 +78,8 @@ export default function Sobre({ lang }: { lang: Lang }) {
         <div className={s.retrato}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mil.svg" alt="" className={s.mil} width={243} height={250} />
-          <Image src="/img/kamilla-emilia-sobre.jpg" alt={t.alt} width={1320} height={1650} priority sizes="(max-width: 900px) 80vw, 32vw" className={s.foto} />
-          <Image src="/img/flores/heleboro.webp" alt="" width={700} height={892} className={s.florFoto} sizes="16vw" />
+          <Image src="/img/kamilla-emilia-sobre.webp" alt={t.alt} width={1320} height={1650} priority sizes="(max-width: 900px) 80vw, 32vw" className={s.foto} />
+          <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={s.florFoto} sizes="16vw" />
         </div>
       </header>
 

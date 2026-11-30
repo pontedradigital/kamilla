@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
+import { CONTATO } from "@/components/Footer";
 import { local, projetos, type Projeto as P } from "@/data/projetos";
 import { UI, href, type Lang } from "@/i18n/ui";
 import s from "./paginas.module.css";
@@ -64,6 +65,14 @@ export default function Projeto({ base, lang }: { base: P; lang: Lang }) {
       )}
 
       {p.extra && <Bloco titulo={p.extra.titulo} texto={p.extra.texto} quote />}
+
+      <section className={s.block} aria-labelledby="t-parceria" data-reveal-group>
+        <h2 id="t-parceria" data-reveal>{t.parceria}</h2>
+        <div data-reveal>
+          <p>{t.parceriaTexto}</p>
+          <p><a className={s.link} href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></p>
+        </div>
+      </section>
 
       <section aria-labelledby="t-mais">
         <div className={s.moreHead}>

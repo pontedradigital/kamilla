@@ -45,7 +45,7 @@ export const UI = {
       h1a: "Projetos de produto, web e", h1b: "marca",
       todos: "Todos", filtrar: "Filtrar projetos por tipo", projetos: "projetos",
     },
-    projeto: { escopo: "Escopo", funcao: "Função", cliente: "Cliente", ano: "Ano", visao: "Visão geral", desafio: "Desafio", abordagem: "Abordagem", resultado: "Resultado", mais: "Mais projetos", verTodos: "Ver todos", primeira: "primeira imagem do projeto", imagem: "imagem", de: "de" },
+    projeto: { escopo: "Escopo", funcao: "Função", cliente: "Cliente", ano: "Ano", visao: "Visão geral", desafio: "Desafio", abordagem: "Abordagem", resultado: "Resultado", mais: "Mais projetos", verTodos: "Ver todos", primeira: "primeira imagem do projeto", imagem: "imagem", de: "de", parceria: "Quer trabalhar em parceria?", parceriaTexto: "Se você gostou do que viu e quer trabalhar em parceria, entre em contato!" },
   },
   en: {
     skip: "Skip to content",
@@ -82,7 +82,7 @@ export const UI = {
       h1a: "Product, web and", h1b: "brand projects",
       todos: "All", filtrar: "Filter projects by type", projetos: "projects",
     },
-    projeto: { escopo: "Scope", funcao: "Role", cliente: "Client", ano: "Year", visao: "Overview", desafio: "Challenge", abordagem: "Approach", resultado: "Outcome", mais: "More projects", verTodos: "See all", primeira: "first project image", imagem: "image", de: "of" },
+    projeto: { escopo: "Scope", funcao: "Role", cliente: "Client", ano: "Year", visao: "Overview", desafio: "Challenge", abordagem: "Approach", resultado: "Outcome", mais: "More projects", verTodos: "See all", primeira: "first project image", imagem: "image", de: "of", parceria: "Want to work together?", parceriaTexto: "If you like what you see and want to work together, get in touch!" },
   },
 } as const;
 

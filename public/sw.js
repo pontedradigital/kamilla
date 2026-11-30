@@ -1,7 +1,7 @@
 /* Service worker do portfólio Kamilla Emilia.
    Páginas: rede primeiro, cópia guardada se cair; sem rede e sem cópia, mostra /offline.
    Arquivos estáticos (JS, CSS, fontes, imagens): cópia guardada primeiro. */
-const VERSAO = "ke-v1";
+const VERSAO = "ke-v2"; // v2: imagens novas em alta (dez/2026)
 const ESTATICO = `${VERSAO}-estatico`;
 const PAGINAS = `${VERSAO}-paginas`;
 const PRE = ["/", "/offline", "/icon-192.png", "/img/logo-escuro.svg", "/img/mil.svg"];

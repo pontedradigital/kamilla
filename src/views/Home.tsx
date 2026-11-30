@@ -18,7 +18,7 @@ export default function Home({ lang }: { lang: Lang }) {
     "@graph": [
       { "@type": "WebSite", "@id": `${SITE}/#site`, url: SITE, name: "Kamilla Emilia", inLanguage: en ? "en" : "pt-BR", publisher: { "@id": `${SITE}/#pessoa` } },
       {
-        "@type": "Person", "@id": `${SITE}/#pessoa`, name: "Kamilla Emilia", url: SITE, image: `${SITE}/img/kamilla-emilia.jpg`,
+        "@type": "Person", "@id": `${SITE}/#pessoa`, name: "Kamilla Emilia", url: SITE, image: `${SITE}/img/kamilla-emilia.webp`,
         jobTitle: en ? "Art Director and Senior UX/UI Designer" : "Art Director e Designer UX/UI Sênior",
         address: { "@type": "PostalAddress", addressLocality: "São Paulo", addressRegion: "SP", addressCountry: "BR" },
         knowsAbout: ["Product design", "Design systems", "Art direction", "Web design", "Branding", "UX/UI", "Figma"],
@@ -72,8 +72,8 @@ export default function Home({ lang }: { lang: Lang }) {
         <span className={`${s.disco} ${s.discoC}`} />
         <span className={`${s.disco} ${s.discoD}`} />
         <Image src="/img/flores/orquidea.webp" alt="" width={699} height={996} className={`${s.flor} ${s.florE}`} sizes="20vw" loading="lazy" />
-        <Image src="/img/flores/lirio.webp" alt="" width={623} height={1100} className={`${s.flor} ${s.florC}`} sizes="26vw" loading="lazy" />
-        <Image src="/img/flores/heleboro.webp" alt="" width={700} height={892} className={`${s.flor} ${s.florD}`} sizes="22vw" loading="lazy" />
+        <Image src="/img/flores/lirio.webp" alt="" width={709} height={1252} className={`${s.flor} ${s.florC}`} sizes="26vw" loading="lazy" />
+        <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={`${s.flor} ${s.florD}`} sizes="22vw" loading="lazy" />
       </div>
     </>
   );

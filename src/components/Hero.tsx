@@ -59,7 +59,7 @@ export default function Hero({ lang }: { lang: Lang }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/img/mil.svg" alt="" className={s.mil} width={243} height={250} />
           <Image
-            src="/img/kamilla-emilia.jpg"
+            src="/img/kamilla-emilia.webp"
             alt={t.alt}
             width={1122}
             height={1402}
