@@ -17,6 +17,7 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - 30/11/2026: fase 1 do motion, as flores. Cena refeita em `src/components/Reveal.tsx` (bloco `[data-pixel-flores]`): o círculo nasce de um ponto com um contorno se desenhando, a flor sobe e uma linha de montagem sobe junto (abaixo dela a imagem completa, acima só os pixels chegando). Entrada escalonada: centro, esquerda, direita. No celular: cena mais alta (`aspect-ratio 1/1.25` em `secoes.module.css`), menos subida e menos espalhamento, e o círculo não corta mais.
 - 30/11/2026: fase 2 do motion, o Selected Work em spin scroll (`Reveal.tsx`, bloco `[data-works]`, com estilos no fim de `globals.css`). A grade fica presa e mostra um projeto por vez: ele entra girando em 3D, trava para leitura e explode em cacos (6x4 no desktop, 4x3 no celular) enquanto o próximo entra. Cerca de 70% de tela de rolagem por projeto (60% no celular), contador "01 / 06" e link "Pular trabalhos". Sem JS ou com "reduzir movimento", fica a grade normal.
 - 30/11/2026: transição entre páginas (`src/components/Transicao.tsx`, ligada em `src/app/layout.tsx`). Um véu cobre a página, o logo da barra vai grande para o centro, a rota troca, o logo explode e um furo no formato do logo (máscara CSS com `logo-escuro.svg`) cresce até a página nova aparecer de dentro das letras. Depois o logo volta à barra. O clique é capturado no documento antes do `<Link>` do Next.
+- 30/11/2026: fase 3 do motion, as partículas de fundo (`src/components/Particulas.tsx`, ligada em `src/app/layout.tsx`). Um canvas fixo atrás de tudo (`z-index:-1`) desenha pontos ligados por linhas. A rolagem empurra as partículas por profundidade, rolar rápido estica as ligações, e as partículas são puxadas para a divisa entre seções quando ela passa pelo meio da tela. A cor vai do creme ao terracota ao descer. São de 30 a 80 partículas, e a animação para com a aba escondida e não roda com "reduzir movimento".
 
 ## O que funcionou
 - Conversão com Pillow: WebP com qualidade 92 e método 6 (script em `converter.py`, na pasta temporária da conversa; a lógica está descrita aqui).
@@ -29,10 +30,10 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - Logo borrado na transição: a cópia do logo crescia com `scale`, e o navegador esticava o desenho de 86 px da barra. Resolvido animando largura, altura e posição (`left`, `top`, `width`, `height`), para o SVG ser redesenhado nítido. Não usar `scale` para aumentar o logo.
 
 ## Última solicitação
-30/11/2026: o logo que sai da barra na transição estava em péssima resolução. Corrigido em `src/components/Transicao.tsx`: animação por tamanho real em vez de `scale`. Conferido: com 633 px de largura no centro, o logo fica nítido e sem transform. Commit e push na `main`.
+30/11/2026: fase 3 (partículas de fundo). Conferido no navegador: desktop com a rede visível atrás dos trabalhos, 61 quadros por segundo e console limpo; celular (400 px) sem rolagem lateral. Build ok. Commit e push na `main`.
 
 ## Próximo passo
-- Seguir a proposta de motion: 3) partículas de fundo, 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
+- Seguir a proposta de motion: 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.
 - O site tem rolagem lateral de uns 23 px no celular (largura da página 423 px numa tela de 400 px). O problema já existia antes desta fase. Descobrir qual elemento passa da tela.
 - Conferir o site publicado depois do deploy automático (se houver) e pedir o retorno da Kamilla sobre as imagens.
 - Os documentos dela têm 27 projetos, mas o site mostra 19. Faltam 8, que não têm imagens no repositório: Usave App, Usave Branding, Max Pinzuti, Pursuu, Soccer Art, Elisa Marchi, Kamilla Emilia (marca pessoal) e Yourmindz Dashboard. A Yourmindz está unida a Yourmindz Website. Para incluir, é preciso pedir as imagens à cliente.
