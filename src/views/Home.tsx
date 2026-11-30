@@ -66,14 +66,18 @@ export default function Home({ lang }: { lang: Lang }) {
         <Link href={href(lang, "/contato")} className={s.btnLight} data-reveal>{UI[lang].nav.fale}</Link>
       </section>
 
-      {/* Flores pontilhadas do CV, em círculos, antes do e-mail do rodapé */}
-      <div className={s.flores} aria-hidden="true" data-pixel-flores>
-        <span className={`${s.disco} ${s.discoE}`} />
-        <span className={`${s.disco} ${s.discoC}`} />
-        <span className={`${s.disco} ${s.discoD}`} />
-        <Image src="/img/flores/orquidea.webp" alt="" width={699} height={996} className={`${s.flor} ${s.florE}`} sizes="20vw" loading="lazy" />
-        <Image src="/img/flores/lirio.webp" alt="" width={709} height={1252} className={`${s.flor} ${s.florC}`} sizes="26vw" loading="lazy" />
-        <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={`${s.flor} ${s.florD}`} sizes="22vw" loading="lazy" />
+      {/* Invólucro fixo: o GSAP envolve as flores num "pin-spacer" ao prender a seção.
+          Sem ele, o React não acha o nó ao sair da home e a página quebra (removeChild). */}
+      <div>
+        {/* Flores pontilhadas do CV, em círculos, antes do e-mail do rodapé */}
+        <div className={s.flores} aria-hidden="true" data-pixel-flores>
+          <span className={`${s.disco} ${s.discoE}`} />
+          <span className={`${s.disco} ${s.discoC}`} />
+          <span className={`${s.disco} ${s.discoD}`} />
+          <Image src="/img/flores/orquidea.webp" alt="" width={699} height={996} className={`${s.flor} ${s.florE}`} sizes="20vw" loading="lazy" />
+          <Image src="/img/flores/lirio.webp" alt="" width={709} height={1252} className={`${s.flor} ${s.florC}`} sizes="26vw" loading="lazy" />
+          <Image src="/img/flores/heleboro.webp" alt="" width={760} height={968} className={`${s.flor} ${s.florD}`} sizes="22vw" loading="lazy" />
+        </div>
       </div>
     </>
   );
