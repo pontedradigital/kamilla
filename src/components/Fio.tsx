@@ -32,7 +32,7 @@ export default function Fio() {
 
     type No = { el: SVGCircleElement; len: number };
     let nos: No[] = [];
-    let amostras: { y: number; len: number }[] = [];
+    let amostras: { x: number; y: number; len: number }[] = [];
     let L = 0;
 
     const montar = () => {
@@ -53,24 +53,31 @@ export default function Fio() {
       }).sort((a, b) => a.y - b.y).filter((p, i, a) => i === 0 || p.y - a[i - 1].y > 120);
       if (pts.length < 2) { fio.setAttribute("d", ""); trilho.setAttribute("d", ""); ponta.style.opacity = "0"; return; }
       // curva: sai do nó, abre para o lado direito no meio do caminho e volta ao nó seguinte
+      // A curva é calculada aqui mesmo (Bézier cúbica), sem getPointAtLength:
+      // pedir centenas de pontos ao navegador levava ~220 ms e travava a transição de página.
       let d = `M ${pts[0].x} ${pts[0].y}`;
+      amostras = [{ x: pts[0].x, y: pts[0].y, len: 0 }];
+      let acum = 0, maxY = pts[0].y;
       for (let i = 1; i < pts.length; i++) {
         const a = pts[i - 1], b = pts[i];
         const meio = (b.y - a.y);
         const largo = celular ? W - 14 : W * (i % 2 ? 0.93 : 0.78);
         // sai do nó para baixo (sem cruzar o próprio título) e só depois abre para o lado
-        d += ` C ${a.x} ${a.y + meio * 0.5}, ${largo} ${b.y - meio * 0.55}, ${b.x} ${b.y}`;
+        const c1 = { x: a.x, y: a.y + meio * 0.5 }, c2 = { x: largo, y: b.y - meio * 0.55 };
+        d += ` C ${c1.x} ${c1.y}, ${c2.x} ${c2.y}, ${b.x} ${b.y}`;
+        let px = a.x, py = a.y;
+        for (let k = 1; k <= 48; k++) {
+          const t = k / 48, u = 1 - t;
+          const x = u * u * u * a.x + 3 * u * u * t * c1.x + 3 * u * t * t * c2.x + t * t * t * b.x;
+          const y = u * u * u * a.y + 3 * u * u * t * c1.y + 3 * u * t * t * c2.y + t * t * t * b.y;
+          acum += Math.hypot(x - px, y - py); px = x; py = y;
+          if (y > maxY) { maxY = y; amostras.push({ x, y, len: acum }); }
+        }
       }
       trilho.setAttribute("d", d); fio.setAttribute("d", d);
-      L = fio.getTotalLength();
+      L = acum;
+      fio.setAttribute("pathLength", String(L)); // o tracejado usa o comprimento calculado aqui
       fio.style.strokeDasharray = `${L}`;
-      // amostras (y → comprimento) para achar até onde desenhar
-      amostras = [];
-      let maxY = -Infinity;
-      for (let s = 0; s <= L; s += 12) {
-        const p = fio.getPointAtLength(s);
-        if (p.y > maxY) { maxY = p.y; amostras.push({ y: p.y, len: s }); }
-      }
       // nós
       pts.forEach((p) => {
         const c = document.createElementNS(NS, "circle");
@@ -94,7 +101,8 @@ export default function Fio() {
         for (const a of amostras) { if (a.y > alvo) break; len = a.len; }
       }
       fio.style.strokeDashoffset = `${L - len}`;
-      const p = fio.getPointAtLength(len);
+      let p = amostras[0];
+      for (const a of amostras) { if (a.len > len) break; p = a; }
       ponta.setAttribute("cx", String(p.x)); ponta.setAttribute("cy", String(p.y));
       ponta.style.opacity = len > 0 && len < L - 1 ? "1" : "0";
       for (const n of nos) {

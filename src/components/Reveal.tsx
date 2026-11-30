@@ -357,6 +357,8 @@ export default function Reveal() {
         });
       });
       revert = () => ctx.revert();
+      // avisa a transição de página que os efeitos desta página já foram montados
+      window.dispatchEvent(new CustomEvent("reveal-pronto", { detail: path }));
     });
     return () => {
       cancelado = true;

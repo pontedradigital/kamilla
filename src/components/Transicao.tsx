@@ -39,6 +39,7 @@ export default function Transicao() {
       e.preventDefault();
       e.stopPropagation();
       ocupado = true;
+      router.prefetch(url.pathname); // adianta o carregamento da página enquanto o logo vai ao centro
       document.querySelectorAll("header details[open]").forEach((d) => d.removeAttribute("open"));
 
       const { default: gsap } = await import("gsap");
@@ -66,11 +67,38 @@ export default function Transicao() {
       ida.to(veu, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0)
         .to(copia, { left: cx, top: cy, width: largura, height: r.height * esc, duration: 0.7, ease: "expo.inOut" }, 0);
       const trocou = new Promise<void>((ok) => { chegou.current = ok; });
+      // os efeitos de rolagem da página nova (Reveal) avisam quando terminam de montar
+      const destino = url.pathname;
+      const montou = new Promise<void>((ok) => {
+        const ouvir = (ev: Event) => { if ((ev as CustomEvent).detail === destino) { window.removeEventListener("reveal-pronto", ouvir); ok(); } };
+        window.addEventListener("reveal-pronto", ouvir);
+        setTimeout(() => { window.removeEventListener("reveal-pronto", ouvir); ok(); }, 2500);
+      });
       await ida;
       router.push(url.pathname + url.search + url.hash);
       await Promise.race([trocou, new Promise((ok) => setTimeout(ok, 4000))]);
       window.scrollTo(0, 0);
-      await new Promise((ok) => requestAnimationFrame(() => requestAnimationFrame(ok)));
+      // Espera a página nova ficar pronta antes de explodir. Em Trabalhos o navegador decodifica
+      // várias capas e monta os efeitos de rolagem logo depois da troca; se a explosão começa junto,
+      // ela trava (medido: 3 quadros de ~200 ms). O logo fica parado no centro enquanto isso.
+      await montou;
+      const capas = Array.from(document.querySelectorAll<HTMLImageElement>("#conteudo img"))
+        .filter((im) => im.getBoundingClientRect().top < window.innerHeight);
+      await Promise.race([
+        Promise.all(capas.map((im) => { im.loading = "eager"; return im.decode().catch(() => {}); })),
+        new Promise((ok) => setTimeout(ok, 900)),
+      ]);
+      await new Promise<void>((ok) => {
+        // só segue quando 4 quadros seguidos saem lisos (menos de 34 ms), no máximo 1,2 s
+        let ultimo = performance.now(), lisos = 0;
+        const limite = ultimo + 1200;
+        const q = (t: number) => {
+          lisos = t - ultimo < 34 ? lisos + 1 : 0;
+          ultimo = t;
+          if (lisos >= 4 || t > limite) ok(); else requestAnimationFrame(q);
+        };
+        requestAnimationFrame(q);
+      });
 
       // 2) estouro em laranja: um círculo terracota nasce do centro do logo e toma a tela,
       //    enquanto o logo cresce e some dentro dele (nunca ficam dois logos na tela).

@@ -10,6 +10,13 @@ export const CONTATO = {
   linkedin: "https://www.linkedin.com/in/kamilla-emilia-a4a14375",
 };
 
+/** Link do WhatsApp que já abre com a mensagem pronta, no idioma da página. */
+const MSG_WHATS = {
+  pt: "Oi Kamilla, estava navegando no seu site e adorei seu portfólio. Queria conversar com você.",
+  en: "Hi Kamilla, I was browsing your website and loved your portfolio. I'd like to talk with you.",
+};
+export const whatsapp = (lang: Lang) => `${CONTATO.whatsapp}?text=${encodeURIComponent(MSG_WHATS[lang])}`;
+
 export default function Footer({ lang }: { lang: Lang }) {
   const t = UI[lang].footer;
   return (
@@ -25,7 +32,7 @@ export default function Footer({ lang }: { lang: Lang }) {
         <InstallApp lang={lang} className={s.install} />
         <nav aria-label={t.redes} className={s.social}>
           <a href={CONTATO.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href={CONTATO.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href={whatsapp(lang)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
         </nav>
       </div>
     </footer>

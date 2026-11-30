@@ -1,4 +1,4 @@
-import { CONTATO } from "@/components/Footer";
+import { CONTATO, whatsapp } from "@/components/Footer";
 import type { Lang } from "@/i18n/ui";
 import s from "./paginas.module.css";
 
@@ -11,7 +11,7 @@ export default function Contato({ lang }: { lang: Lang }) {
   const t = T[lang];
   const itens: [string, string, string][] = [
     [t.email, CONTATO.email, `mailto:${CONTATO.email}`],
-    ["WhatsApp", lang === "en" ? "+55 11 95871-5455" : CONTATO.whatsappTexto, CONTATO.whatsapp],
+    ["WhatsApp", lang === "en" ? "+55 11 95871-5455" : CONTATO.whatsappTexto, whatsapp(lang)],
     ["LinkedIn", "kamilla-emilia", CONTATO.linkedin],
   ];
   return (
