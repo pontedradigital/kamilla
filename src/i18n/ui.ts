@@ -67,7 +67,7 @@ export const UI = {
     },
     home: {
       selecionados: "Selected work",
-      pular: "Skip work",
+      pular: "Skip projects",
       verTodos: "See all 19 projects",
       faco: "What I do",
       servicos: [
@@ -147,7 +147,7 @@ export const UI = {
       verTodos: "Ver los 19 proyectos",
       faco: "Qué hago",
       servicos: [
-        ["Diseño de producto", "Investigación, arquitectura de la información, journeys, flujos, wireframes y prototipos, hasta la interfaz lista para desarrollo."],
+        ["Diseño de producto", "Investigación, arquitectura de la información, mapas de recorrido, flujos, wireframes y prototipos, hasta la interfaz lista para desarrollo."],
         ["Sistemas de diseño", "Creación, documentación, mantenimiento y gestión de componentes en Figma, para el equipo de diseño y para quien desarrolla."],
         ["Dirección de arte", "Coherencia visual entre piezas y proyectos, con orientación y feedback para el equipo de diseño."],
         ["Diseño web", "Sitios creativos y centrados en la experiencia, implementados en WordPress y Duda."],

@@ -36,7 +36,7 @@ const T = {
     numeros: [["flor", "10 years", "of experience in design"], ["globo", "4 languages", "Portuguese, Italian, English and Spanish"], ["sistemas", "2 countries", "projects in Brazil and Italy"]] as [NomeIcone, string, string][],
     trajetoria: "Journey",
     etapas: [
-      ["formacao", "2011 — 2015", "From technology to design", "IT technician at Etec and five years in IT support at Universidade São Judas Tadeu while studying Design. Then a UX extension course at PUC-SP and a postgraduate degree in Digital Marketing at PUC Minas."],
+      ["formacao", "2011 — 2015", "From technology to design", "IT technical course at Etec, then five years in IT support at Universidade São Judas Tadeu while studying Design. Then a UX extension course at PUC-SP and a postgraduate degree in Digital Marketing at PUC Minas."],
       ["flor", "2015 — 2021", "First experiences", "Product design at Brawel, with 3D modeling and CNC prototypes. Graphic design at Xbrindes, Leela Estúdio and Brumar Alimentos: packaging, brands and websites."],
       ["globo", "2021 — 2024", "Leadership and international projects", "At DR Studio, every stage of websites and apps. At PS Company, in Italy, I led a team of designers as Art Director."],
       ["ia", "2024 — present", "Today", "Senior UI/UX Designer at Globant, on the Johnson & Johnson LATAM project: design systems in Figma, plugins and AI automations, and support for the Tech Lead."],
@@ -61,7 +61,7 @@ const T = {
     numeros: [["flor", "10 anni", "di esperienza nel design"], ["globo", "4 lingue", "portoghese, italiano, inglese e spagnolo"], ["sistemas", "2 paesi", "progetti in Brasile e in Italia"]] as [NomeIcone, string, string][],
     trajetoria: "Percorso",
     etapas: [
-      ["formacao", "2011 — 2015", "Dalla tecnologia al design", "Diploma tecnico in informatica all’Etec e cinque anni nel supporto IT dell’Universidade São Judas Tadeu, mentre studiavo Design. Poi un corso di specializzazione in UX alla PUC-SP e un master in Digital Marketing alla PUC Minas."],
+      ["formacao", "2011 — 2015", "Dalla tecnologia al design", "Diploma tecnico in informatica all’Etec e cinque anni nel supporto IT dell’Universidade São Judas Tadeu, mentre studiavo Design. Poi un corso di specializzazione in UX alla PUC-SP e un corso post-laurea in Digital Marketing alla PUC Minas."],
       ["flor", "2015 — 2021", "Prime esperienze", "Product design in Brawel, con modellazione 3D e prototipi a CNC. Graphic design in Xbrindes, Leela Estúdio e Brumar Alimentos: packaging, marchi e siti web."],
       ["globo", "2021 — 2024", "Leadership e progetti internazionali", "In DR Studio, tutte le fasi di siti web e app. In PS Company, in Italia, ho guidato un team di designer come Art Director."],
       ["ia", "2024 — oggi", "Oggi", "Senior UI/UX Designer in Globant, nel progetto Johnson & Johnson LATAM: design system in Figma, plugin e automazioni con l’IA e supporto alla Tech Lead."],

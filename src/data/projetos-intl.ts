@@ -50,7 +50,7 @@ export const IT: Record<string, TradIntl> = {
       "La piattaforma permette anche di invitare i clienti via e-mail, favorendo collaborazione e trasparenza lungo tutto il ciclo di vita del progetto. Riunendo in un unico posto tutti gli strumenti necessari alla gestione dei progetti, l’app elimina la necessità di più software e crea un’esperienza più fluida per tutte le persone coinvolte.",
     ],
     abordagem: [
-      "Il processo di UX design si è concentrato su un’interfaccia semplice e intuitiva, adatta sia agli ingegneri sia ai clienti senza competenze tecniche. Per questo abbiamo condotto una ricerca approfondita con gli utenti, tramite interviste e test di usabilità con le persona principali, come project manager, ingegneri e designer.",
+      "Il processo di UX design si è concentrato su un’interfaccia semplice e intuitiva, adatta sia agli ingegneri sia ai clienti senza competenze tecniche. Per questo abbiamo condotto una ricerca approfondita con gli utenti, tramite interviste e test di usabilità con le personas principali, come project manager, ingegneri e designer.",
       "Quanto emerso dalla ricerca ha guidato la creazione di un’interfaccia pulita e responsive, con un flusso logico che privilegia la facilità di navigazione e la chiarezza. Le preferenze chiave degli utenti, come report personalizzabili, visualizzazione dei dati semplice e avvisi automatici, sono state integrate nel design perché la piattaforma risponda ai bisogni reali di chi la usa: non solo funzionale, ma anche efficiente e accessibile.",
     ],
   },
@@ -275,7 +275,7 @@ export const ES: Record<string, TradIntl> = {
     visaoGeral: ["Marca de lencería que atiende al mercado femenino al por mayor. El concepto del proyecto fue comodidad, innovación y feminidad."],
     abordagem: [
       "El logotipo de “Vallência Fashion” transmite elegancia y sofisticación, ideales para una marca de lencería femenina. La tipografía con serifa y el corazón con una rosa estilizada evocan feminidad, romanticismo y delicadeza, y refuerzan el vínculo con la moda íntima. El trazo minimalista de las letras “V” y “A” aporta un aire moderno, equilibrado por el fondo color vino intenso, que sugiere sensualidad y lujo. En conjunto, el logotipo crea una identidad visual refinada y distintiva, alineada con el público de productos de alta calidad.",
-      "La Gestalt se aplica con ingenio en la rosa estilizada, que también puede leerse como dos piernas cruzadas y sugiere, de forma sutil, a una mujer con braguita. Este detalle simbólico refuerza el vínculo de la marca con el mundo de la lencería y suma al diseño una sensualidad discreta y creativa. La unión entre simbolismo visual y concepto de producto hace que el logotipo no solo sea elegante, sino también muy evocador de su nicho.",
+      "La Gestalt se aplica con ingenio en la rosa estilizada, que también puede leerse como dos piernas cruzadas y sugiere, de forma sutil, a una mujer en ropa interior. Este detalle simbólico refuerza el vínculo de la marca con el mundo de la lencería y suma al diseño una sensualidad discreta y creativa. La unión entre simbolismo visual y concepto de producto hace que el logotipo no solo sea elegante, sino también muy evocador de su nicho.",
     ],
   },
   "cartaz-mcb": {

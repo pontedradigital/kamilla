@@ -64,3 +64,16 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 - **Próximo passo:**
   - Pedir à Kamilla (que fala italiano e espanhol) uma revisão rápida dos textos IT/ES, principalmente do parecer do júri do MCB, que é tradução livre.
   - Conferir os idiomas no site publicado.
+
+## Atualização 30/11/2026: revisão das traduções EN, IT e ES
+- **Pedido:** revisar tecnicamente as três traduções.
+- **Corrigido:**
+  - EN: "Skip work" (lido como "faltar ao trabalho") virou "Skip projects".
+  - EN: "IT technician at Etec" (soa como emprego) virou "IT technical course at Etec".
+  - IT: "le persona" virou "le personas", o termo usado em UX na Itália.
+  - IT: "master" (título específico na Itália) virou "corso post-laurea".
+  - IT: o título da página Contatti terminava em "?" e passou a terminar em ".".
+  - ES: "braguita" (palavra da Espanha) virou "ropa interior", neutro.
+  - ES: "journeys" virou "mapas de recorrido".
+- **Mantido de propósito:** "UI UX Design" nos escopos em inglês, porque é como a Kamilla escreveu; o vocabulário do espanhol neutro (refrigeradores, zapatillas).
+- **Próximo passo:** a Kamilla confirma os textos IT/ES e o parecer do júri.
