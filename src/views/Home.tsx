@@ -67,7 +67,7 @@ export default function Home({ lang }: { lang: Lang }) {
       </section>
 
       {/* Flores pontilhadas do CV, em círculos, antes do e-mail do rodapé */}
-      <div className={s.flores} aria-hidden="true">
+      <div className={s.flores} aria-hidden="true" data-pixel-flores>
         <span className={`${s.disco} ${s.discoE}`} />
         <span className={`${s.disco} ${s.discoC}`} />
         <span className={`${s.disco} ${s.discoD}`} />
