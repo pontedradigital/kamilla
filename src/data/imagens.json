@@ -1,0 +1,883 @@
+{
+ "allura": {
+  "capa": {
+   "src": "/work/allura/capa.webp",
+   "w": 1200,
+   "h": 877
+  },
+  "imagens": [
+   {
+    "src": "/work/allura/01.webp",
+    "w": 1440,
+    "h": 1449
+   },
+   {
+    "src": "/work/allura/02.webp",
+    "w": 1440,
+    "h": 1495
+   },
+   {
+    "src": "/work/allura/03.webp",
+    "w": 1440,
+    "h": 1530
+   },
+   {
+    "src": "/work/allura/04.webp",
+    "w": 1440,
+    "h": 1806
+   },
+   {
+    "src": "/work/allura/05.webp",
+    "w": 1440,
+    "h": 1368
+   },
+   {
+    "src": "/work/allura/06.webp",
+    "w": 1440,
+    "h": 1838
+   },
+   {
+    "src": "/work/allura/07.webp",
+    "w": 1440,
+    "h": 1050
+   },
+   {
+    "src": "/work/allura/08.webp",
+    "w": 1440,
+    "h": 1500
+   },
+   {
+    "src": "/work/allura/09.webp",
+    "w": 1440,
+    "h": 1498
+   },
+   {
+    "src": "/work/allura/10.webp",
+    "w": 1440,
+    "h": 1860
+   },
+   {
+    "src": "/work/allura/11.webp",
+    "w": 1440,
+    "h": 1298
+   }
+  ]
+ },
+ "artic-shelf": {
+  "capa": {
+   "src": "/work/artic-shelf/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/artic-shelf/01.webp",
+    "w": 1440,
+    "h": 1352
+   },
+   {
+    "src": "/work/artic-shelf/02.webp",
+    "w": 1440,
+    "h": 1103
+   },
+   {
+    "src": "/work/artic-shelf/03.webp",
+    "w": 1440,
+    "h": 1207
+   },
+   {
+    "src": "/work/artic-shelf/04.webp",
+    "w": 1440,
+    "h": 1639
+   },
+   {
+    "src": "/work/artic-shelf/05.webp",
+    "w": 1440,
+    "h": 1459
+   },
+   {
+    "src": "/work/artic-shelf/06.webp",
+    "w": 1440,
+    "h": 1371
+   },
+   {
+    "src": "/work/artic-shelf/07.webp",
+    "w": 1440,
+    "h": 1326
+   },
+   {
+    "src": "/work/artic-shelf/08.webp",
+    "w": 1440,
+    "h": 1537
+   }
+  ]
+ },
+ "backed-capital": {
+  "capa": {
+   "src": "/work/backed-capital/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/backed-capital/01.webp",
+    "w": 1440,
+    "h": 1468
+   },
+   {
+    "src": "/work/backed-capital/02.webp",
+    "w": 1440,
+    "h": 1942
+   },
+   {
+    "src": "/work/backed-capital/03.webp",
+    "w": 1440,
+    "h": 1196
+   },
+   {
+    "src": "/work/backed-capital/04.webp",
+    "w": 1440,
+    "h": 1129
+   },
+   {
+    "src": "/work/backed-capital/05.webp",
+    "w": 1440,
+    "h": 1761
+   },
+   {
+    "src": "/work/backed-capital/06.webp",
+    "w": 1440,
+    "h": 1362
+   }
+  ]
+ },
+ "canion": {
+  "capa": {
+   "src": "/work/canion/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/canion/01.webp",
+    "w": 1440,
+    "h": 1735
+   },
+   {
+    "src": "/work/canion/02.webp",
+    "w": 1440,
+    "h": 1943
+   },
+   {
+    "src": "/work/canion/03.webp",
+    "w": 1440,
+    "h": 1620
+   },
+   {
+    "src": "/work/canion/04.webp",
+    "w": 1440,
+    "h": 1937
+   },
+   {
+    "src": "/work/canion/05.webp",
+    "w": 1440,
+    "h": 1071
+   },
+   {
+    "src": "/work/canion/06.webp",
+    "w": 1440,
+    "h": 1563
+   },
+   {
+    "src": "/work/canion/07.webp",
+    "w": 1440,
+    "h": 1729
+   },
+   {
+    "src": "/work/canion/08.webp",
+    "w": 1440,
+    "h": 1072
+   },
+   {
+    "src": "/work/canion/09.webp",
+    "w": 1440,
+    "h": 1489
+   },
+   {
+    "src": "/work/canion/10.webp",
+    "w": 1440,
+    "h": 1378
+   },
+   {
+    "src": "/work/canion/11.webp",
+    "w": 1440,
+    "h": 1253
+   },
+   {
+    "src": "/work/canion/12.webp",
+    "w": 1440,
+    "h": 1701
+   },
+   {
+    "src": "/work/canion/13.webp",
+    "w": 1440,
+    "h": 768
+   }
+  ]
+ },
+ "consecrea": {
+  "capa": {
+   "src": "/work/consecrea/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/consecrea/01.webp",
+    "w": 1440,
+    "h": 1210
+   },
+   {
+    "src": "/work/consecrea/02.webp",
+    "w": 1440,
+    "h": 1908
+   },
+   {
+    "src": "/work/consecrea/03.webp",
+    "w": 1440,
+    "h": 1064
+   },
+   {
+    "src": "/work/consecrea/04.webp",
+    "w": 1440,
+    "h": 1109
+   },
+   {
+    "src": "/work/consecrea/05.webp",
+    "w": 1440,
+    "h": 1784
+   },
+   {
+    "src": "/work/consecrea/06.webp",
+    "w": 1440,
+    "h": 1783
+   }
+  ]
+ },
+ "copeland": {
+  "capa": {
+   "src": "/work/copeland/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/copeland/01.webp",
+    "w": 1440,
+    "h": 1465
+   },
+   {
+    "src": "/work/copeland/02.webp",
+    "w": 1440,
+    "h": 1500
+   },
+   {
+    "src": "/work/copeland/03.webp",
+    "w": 1440,
+    "h": 1575
+   },
+   {
+    "src": "/work/copeland/04.webp",
+    "w": 1440,
+    "h": 1153
+   },
+   {
+    "src": "/work/copeland/05.webp",
+    "w": 1440,
+    "h": 1285
+   },
+   {
+    "src": "/work/copeland/06.webp",
+    "w": 1440,
+    "h": 1500
+   },
+   {
+    "src": "/work/copeland/07.webp",
+    "w": 1440,
+    "h": 1409
+   },
+   {
+    "src": "/work/copeland/08.webp",
+    "w": 1440,
+    "h": 1406
+   },
+   {
+    "src": "/work/copeland/09.webp",
+    "w": 1440,
+    "h": 1524
+   },
+   {
+    "src": "/work/copeland/10.webp",
+    "w": 1440,
+    "h": 1493
+   },
+   {
+    "src": "/work/copeland/11.webp",
+    "w": 1440,
+    "h": 1500
+   },
+   {
+    "src": "/work/copeland/12.webp",
+    "w": 1440,
+    "h": 1517
+   },
+   {
+    "src": "/work/copeland/13.webp",
+    "w": 1440,
+    "h": 1500
+   },
+   {
+    "src": "/work/copeland/14.webp",
+    "w": 1440,
+    "h": 1559
+   },
+   {
+    "src": "/work/copeland/15.webp",
+    "w": 1440,
+    "h": 1476
+   },
+   {
+    "src": "/work/copeland/16.webp",
+    "w": 1440,
+    "h": 1478
+   },
+   {
+    "src": "/work/copeland/17.webp",
+    "w": 1440,
+    "h": 1499
+   },
+   {
+    "src": "/work/copeland/18.webp",
+    "w": 1440,
+    "h": 1758
+   },
+   {
+    "src": "/work/copeland/19.webp",
+    "w": 1440,
+    "h": 1638
+   },
+   {
+    "src": "/work/copeland/20.webp",
+    "w": 1440,
+    "h": 1422
+   },
+   {
+    "src": "/work/copeland/21.webp",
+    "w": 1440,
+    "h": 649
+   }
+  ]
+ },
+ "enlight": {
+  "capa": {
+   "src": "/work/enlight/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/enlight/01.webp",
+    "w": 1440,
+    "h": 1473
+   },
+   {
+    "src": "/work/enlight/02.webp",
+    "w": 1440,
+    "h": 1072
+   },
+   {
+    "src": "/work/enlight/03.webp",
+    "w": 1440,
+    "h": 1705
+   },
+   {
+    "src": "/work/enlight/04.webp",
+    "w": 1440,
+    "h": 1643
+   },
+   {
+    "src": "/work/enlight/05.webp",
+    "w": 1440,
+    "h": 633
+   }
+  ]
+ },
+ "erin": {
+  "capa": {
+   "src": "/work/erin/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/erin/01.webp",
+    "w": 1440,
+    "h": 1623
+   },
+   {
+    "src": "/work/erin/02.webp",
+    "w": 1440,
+    "h": 1446
+   },
+   {
+    "src": "/work/erin/03.webp",
+    "w": 1440,
+    "h": 1689
+   },
+   {
+    "src": "/work/erin/04.webp",
+    "w": 1440,
+    "h": 632
+   }
+  ]
+ },
+ "fluidefi": {
+  "capa": {
+   "src": "/work/fluidefi/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/fluidefi/01.webp",
+    "w": 1440,
+    "h": 1769
+   },
+   {
+    "src": "/work/fluidefi/02.webp",
+    "w": 1440,
+    "h": 1616
+   },
+   {
+    "src": "/work/fluidefi/03.webp",
+    "w": 1440,
+    "h": 1452
+   },
+   {
+    "src": "/work/fluidefi/04.webp",
+    "w": 1440,
+    "h": 1888
+   },
+   {
+    "src": "/work/fluidefi/05.webp",
+    "w": 1440,
+    "h": 1400
+   }
+  ]
+ },
+ "giesswein": {
+  "capa": {
+   "src": "/work/giesswein/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/giesswein/01.webp",
+    "w": 1440,
+    "h": 1266
+   },
+   {
+    "src": "/work/giesswein/02.webp",
+    "w": 1440,
+    "h": 1729
+   },
+   {
+    "src": "/work/giesswein/03.webp",
+    "w": 1440,
+    "h": 1748
+   }
+  ]
+ },
+ "giraffeinvest": {
+  "capa": {
+   "src": "/work/giraffeinvest/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/giraffeinvest/01.webp",
+    "w": 1440,
+    "h": 1628
+   },
+   {
+    "src": "/work/giraffeinvest/02.webp",
+    "w": 1440,
+    "h": 1782
+   },
+   {
+    "src": "/work/giraffeinvest/03.webp",
+    "w": 1440,
+    "h": 1774
+   },
+   {
+    "src": "/work/giraffeinvest/04.webp",
+    "w": 1440,
+    "h": 1415
+   },
+   {
+    "src": "/work/giraffeinvest/05.webp",
+    "w": 1440,
+    "h": 1286
+   },
+   {
+    "src": "/work/giraffeinvest/06.webp",
+    "w": 1440,
+    "h": 1671
+   },
+   {
+    "src": "/work/giraffeinvest/07.webp",
+    "w": 1440,
+    "h": 1388
+   },
+   {
+    "src": "/work/giraffeinvest/08.webp",
+    "w": 1440,
+    "h": 1288
+   },
+   {
+    "src": "/work/giraffeinvest/09.webp",
+    "w": 1440,
+    "h": 1080
+   },
+   {
+    "src": "/work/giraffeinvest/10.webp",
+    "w": 1440,
+    "h": 974
+   }
+  ]
+ },
+ "presgistry": {
+  "capa": {
+   "src": "/work/presgistry/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/presgistry/01.webp",
+    "w": 1440,
+    "h": 1373
+   },
+   {
+    "src": "/work/presgistry/02.webp",
+    "w": 1440,
+    "h": 1804
+   },
+   {
+    "src": "/work/presgistry/03.webp",
+    "w": 1440,
+    "h": 1118
+   }
+  ]
+ },
+ "satoshi-art": {
+  "capa": {
+   "src": "/work/satoshi-art/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/satoshi-art/01.webp",
+    "w": 1440,
+    "h": 1056
+   },
+   {
+    "src": "/work/satoshi-art/02.webp",
+    "w": 1440,
+    "h": 1685
+   },
+   {
+    "src": "/work/satoshi-art/03.webp",
+    "w": 1440,
+    "h": 1050
+   },
+   {
+    "src": "/work/satoshi-art/04.webp",
+    "w": 1440,
+    "h": 1189
+   },
+   {
+    "src": "/work/satoshi-art/05.webp",
+    "w": 1440,
+    "h": 1885
+   },
+   {
+    "src": "/work/satoshi-art/06.webp",
+    "w": 1440,
+    "h": 1864
+   },
+   {
+    "src": "/work/satoshi-art/07.webp",
+    "w": 1440,
+    "h": 1844
+   },
+   {
+    "src": "/work/satoshi-art/08.webp",
+    "w": 1440,
+    "h": 1071
+   },
+   {
+    "src": "/work/satoshi-art/09.webp",
+    "w": 1440,
+    "h": 1108
+   },
+   {
+    "src": "/work/satoshi-art/10.webp",
+    "w": 1440,
+    "h": 1540
+   },
+   {
+    "src": "/work/satoshi-art/11.webp",
+    "w": 1440,
+    "h": 1469
+   },
+   {
+    "src": "/work/satoshi-art/12.webp",
+    "w": 1440,
+    "h": 1942
+   },
+   {
+    "src": "/work/satoshi-art/13.webp",
+    "w": 1440,
+    "h": 721
+   }
+  ]
+ },
+ "showroom": {
+  "capa": {
+   "src": "/work/showroom/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/showroom/01.webp",
+    "w": 1440,
+    "h": 1915
+   },
+   {
+    "src": "/work/showroom/02.webp",
+    "w": 1440,
+    "h": 1503
+   }
+  ]
+ },
+ "team-fusion": {
+  "capa": {
+   "src": "/work/team-fusion/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/team-fusion/01.webp",
+    "w": 1440,
+    "h": 1570
+   },
+   {
+    "src": "/work/team-fusion/02.webp",
+    "w": 1440,
+    "h": 1629
+   },
+   {
+    "src": "/work/team-fusion/03.webp",
+    "w": 1440,
+    "h": 1641
+   }
+  ]
+ },
+ "winter-bears": {
+  "capa": {
+   "src": "/work/winter-bears/capa.webp",
+   "w": 1200,
+   "h": 899
+  },
+  "imagens": [
+   {
+    "src": "/work/winter-bears/01.webp",
+    "w": 1440,
+    "h": 1162
+   },
+   {
+    "src": "/work/winter-bears/02.webp",
+    "w": 1440,
+    "h": 1132
+   },
+   {
+    "src": "/work/winter-bears/03.webp",
+    "w": 1440,
+    "h": 1067
+   },
+   {
+    "src": "/work/winter-bears/04.webp",
+    "w": 1440,
+    "h": 1916
+   },
+   {
+    "src": "/work/winter-bears/05.webp",
+    "w": 1440,
+    "h": 1300
+   },
+   {
+    "src": "/work/winter-bears/06.webp",
+    "w": 1440,
+    "h": 1890
+   },
+   {
+    "src": "/work/winter-bears/07.webp",
+    "w": 1440,
+    "h": 1070
+   },
+   {
+    "src": "/work/winter-bears/08.webp",
+    "w": 1440,
+    "h": 995
+   }
+  ]
+ },
+ "yourmindz": {
+  "capa": {
+   "src": "/work/yourmindz/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/yourmindz/01.webp",
+    "w": 1440,
+    "h": 1547
+   },
+   {
+    "src": "/work/yourmindz/02.webp",
+    "w": 1440,
+    "h": 1612
+   },
+   {
+    "src": "/work/yourmindz/03.webp",
+    "w": 1440,
+    "h": 1902
+   },
+   {
+    "src": "/work/yourmindz/04.webp",
+    "w": 1440,
+    "h": 1450
+   },
+   {
+    "src": "/work/yourmindz/05.webp",
+    "w": 1440,
+    "h": 1558
+   },
+   {
+    "src": "/work/yourmindz/06.webp",
+    "w": 1440,
+    "h": 1498
+   },
+   {
+    "src": "/work/yourmindz/07.webp",
+    "w": 1440,
+    "h": 1840
+   },
+   {
+    "src": "/work/yourmindz/08.webp",
+    "w": 1440,
+    "h": 1228
+   },
+   {
+    "src": "/work/yourmindz/09.webp",
+    "w": 1440,
+    "h": 754
+   }
+  ]
+ },
+ "vallencia-fashion": {
+  "capa": {
+   "src": "/work/vallencia-fashion/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/vallencia-fashion/01.webp",
+    "w": 1400,
+    "h": 971
+   },
+   {
+    "src": "/work/vallencia-fashion/02.webp",
+    "w": 1200,
+    "h": 1800
+   },
+   {
+    "src": "/work/vallencia-fashion/03.webp",
+    "w": 1400,
+    "h": 971
+   },
+   {
+    "src": "/work/vallencia-fashion/04.webp",
+    "w": 1400,
+    "h": 971
+   },
+   {
+    "src": "/work/vallencia-fashion/05.webp",
+    "w": 1400,
+    "h": 971
+   },
+   {
+    "src": "/work/vallencia-fashion/06.webp",
+    "w": 1400,
+    "h": 1991
+   },
+   {
+    "src": "/work/vallencia-fashion/07.webp",
+    "w": 1400,
+    "h": 971
+   },
+   {
+    "src": "/work/vallencia-fashion/08.webp",
+    "w": 1400,
+    "h": 971
+   }
+  ]
+ },
+ "cartaz-mcb": {
+  "capa": {
+   "src": "/work/cartaz-mcb/capa.webp",
+   "w": 1200,
+   "h": 900
+  },
+  "imagens": [
+   {
+    "src": "/work/cartaz-mcb/01.webp",
+    "w": 1024,
+    "h": 683
+   },
+   {
+    "src": "/work/cartaz-mcb/02.webp",
+    "w": 1200,
+    "h": 1670
+   },
+   {
+    "src": "/work/cartaz-mcb/03.webp",
+    "w": 640,
+    "h": 640
+   },
+   {
+    "src": "/work/cartaz-mcb/04.webp",
+    "w": 640,
+    "h": 640
+   }
+  ]
+ }
+}

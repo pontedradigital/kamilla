@@ -1,0 +1,60 @@
+/* Páginas internas. */
+.top { padding-top: clamp(120px, 12vw, 170px); }
+.eyebrow { margin: 0 0 16px; }
+.h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.2vw, 96px); line-height: 0.98; letter-spacing: -0.02em; max-width: 14em; text-wrap: balance; }
+.h1 em { font-style: italic; color: var(--terra-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.lead { margin: 28px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.55; max-width: 44em; }
+
+.meta { margin: clamp(40px, 5vw, 64px) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.meta > div { border-top: 1px solid var(--line); padding-top: 12px; }
+.meta dd { margin: 6px 0 0; }
+
+.hero { margin-top: clamp(40px, 5vw, 64px); overflow: hidden; border-radius: 8px; background: var(--surface); }
+.hero img { width: 100%; height: auto; }
+
+.block { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 64px); padding-top: clamp(72px, 8vw, 120px); }
+.block h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.05; }
+.block p { margin: 0 0 18px; font-size: 18px; line-height: 1.6; max-width: 62ch; }
+.quote p { font-family: var(--serif); font-style: italic; font-size: clamp(22px, 2vw, 28px); line-height: 1.35; color: var(--soft); }
+
+.gallery { display: flex; flex-direction: column; gap: 0; margin-top: clamp(72px, 8vw, 120px); border-radius: 8px; overflow: hidden; }
+.gallery img { width: 100%; height: auto; display: block; }
+.galleryLoose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(72px, 8vw, 120px); }
+.galleryLoose img { width: 100%; height: auto; border-radius: 6px; }
+.galleryLoose > :first-child { grid-column: 1 / -1; }
+
+.moreHead { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; padding-top: clamp(96px, 10vw, 160px); }
+.moreHead h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1; }
+.moreGrid { margin-top: 40px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 32px); }
+.two { margin-top: 0; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.link { color: var(--soft); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.link:hover { color: var(--ink); }
+
+/* Sobre */
+.photo { margin-top: clamp(56px, 7vw, 96px); overflow: hidden; border-radius: 8px; max-height: 760px; }
+.photo img { width: 100%; height: auto; object-fit: cover; object-position: center 28%; }
+.lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(24px, 4vw, 64px); padding-top: clamp(72px, 8vw, 120px); }
+.lists h2 { margin: 0 0 18px; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); }
+.lists ul { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 24px; }
+.lists li { padding: 10px 0; border-top: 1px solid var(--line); break-inside: avoid; }
+
+/* Contato */
+.contactList { list-style: none; margin: clamp(40px, 5vw, 64px) 0 0; padding: 0; display: grid; gap: 0; max-width: 900px; }
+.contactList li { border-top: 1px solid var(--line); }
+.contactList a { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding: 26px 0; text-decoration: none; }
+.contactList .k { font-size: 14px; color: var(--muted); }
+.contactList .v { font-family: var(--serif); font-size: clamp(28px, 3.6vw, 52px); line-height: 1.05; transition: color .2s; overflow-wrap: anywhere; text-align: right; }
+.contactList a:hover .v { color: var(--terra-text); }
+
+.prose { max-width: 62ch; padding-top: 40px; }
+.prose p { font-size: 18px; line-height: 1.6; }
+
+@media (max-width: 860px) {
+  .meta { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .block, .lists { grid-template-columns: 1fr; }
+  .moreGrid, .two { grid-template-columns: 1fr; }
+  .galleryLoose { grid-template-columns: 1fr; }
+  .lists ul { columns: 1; }
+  .contactList a { flex-direction: column; gap: 6px; }
+  .contactList .v { text-align: left; }
+}

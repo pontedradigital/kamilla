@@ -1,0 +1,49 @@
+/* Seções compartilhadas entre as páginas. */
+.section { padding-top: clamp(96px, 11vw, 180px); }
+.head { display: flex; justify-content: space-between; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+.h2 em { color: var(--terra-text); }
+.h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
+.more { color: var(--soft); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.more:hover { color: var(--ink); }
+
+/* Grade escalonada como a referência. */
+.workGrid { margin-top: clamp(40px, 5vw, 72px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(48px, 6vw, 96px) clamp(20px, 3vw, 40px); }
+.workGrid > :nth-child(even) { margin-top: clamp(0px, 9vw, 140px); }
+
+.services { list-style: none; margin: clamp(32px, 4vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(24px, 5vw, 80px); }
+.services li { display: grid; grid-template-columns: 40px 1fr; column-gap: 20px; padding: 28px 0; border-top: 1px solid var(--line); }
+.services p { grid-column: 2; margin: 8px 0 0; color: var(--soft); max-width: 48ch; }
+.icon { color: var(--terra); grid-row: 1 / span 2; }
+
+.band {
+  margin-top: clamp(96px, 11vw, 180px);
+  padding-top: clamp(56px, 7vw, 96px); padding-bottom: clamp(56px, 7vw, 96px);
+  background: var(--terra-btn);
+  display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap;
+}
+.bandText { margin: 0; font-family: var(--serif); font-size: clamp(36px, 5vw, 76px); line-height: 1.02; color: var(--white); max-width: 16em; }
+.bandText em { font-style: italic; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+.btnLight { background: var(--white); color: #130e12; text-decoration: none; padding: 15px 28px; border-radius: 999px; font-weight: 500; transition: transform .25s var(--ease-out); }
+.btnLight:hover { transform: translateY(-2px); }
+
+
+/* Flores do CV em círculos (Figma: quadro 1440 × 780). */
+.flores { position: relative; overflow: hidden; aspect-ratio: 1440 / 780; margin-top: clamp(56px, 7vw, 120px); }
+.disco { position: absolute; aspect-ratio: 1; border-radius: 50%; background: var(--surface); }
+.discoC { left: 30.6%; top: 23%; width: 38.9%; }
+.discoE { left: -16%; top: 38.5%; width: 26.4%; }
+.discoD { left: 89.6%; top: 38.5%; width: 26.4%; }
+.flor { position: absolute; height: auto; }
+.florC { left: 37.2%; top: 14.1%; width: 25.6%; }
+.florE { left: -10.4%; top: 35.9%; width: 20.5%; }
+.florD { left: 92.4%; top: 37.2%; width: 21.8%; }
+
+@media (max-width: 760px) {
+  .workGrid, .services { grid-template-columns: 1fr; }
+  .workGrid > :nth-child(even) { margin-top: 0; }
+  .flores { aspect-ratio: 1 / 1.05; }
+  .discoC { left: 8%; top: 22%; width: 84%; }
+  .florC { left: 21%; top: 4%; width: 58%; }
+  .discoE, .discoD, .florE, .florD { display: none; }
+}

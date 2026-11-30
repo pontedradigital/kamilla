@@ -1,0 +1,59 @@
+/* Página Sobre (Figma "2027 Site" · Sobre): topo em duas colunas, trajetória em cartões,
+   faixa de propósito com a orquídea, etiquetas e cartões de interesses. */
+.top { padding-top: clamp(120px, 12vw, 170px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 560px); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.intro { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.h1 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.02em; text-wrap: balance; }
+.h1 em, .frase em { font-style: italic; color: var(--terra-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.14em; }
+.lead { margin: 0; font-size: clamp(18px, 1.4vw, 20px); line-height: 1.55; color: var(--soft); max-width: 40em; }
+.icon { color: var(--terra); flex: none; }
+
+.numeros { margin: 12px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.numeros > div { border-top: 1px solid var(--line); padding-top: 16px; }
+.numeros dt { display: flex; flex-direction: column; gap: 10px; }
+.big { font-family: var(--serif); font-size: clamp(32px, 3vw, 44px); line-height: 1.05; }
+.numeros dd { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
+
+.retrato { position: relative; aspect-ratio: 560 / 700; width: 100%; }
+.mil { position: absolute; left: 41%; top: 43%; width: 68%; height: auto; }
+.foto { position: absolute; left: 10.7%; top: 5.7%; width: 78.6%; height: auto; border-radius: 4px; }
+.florFoto { position: absolute; left: -7%; top: 61%; width: 39%; height: auto; }
+
+.section { padding-top: clamp(96px, 11vw, 160px); }
+.h2 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(44px, 6vw, 88px); line-height: 1; letter-spacing: -0.02em; }
+.h3 { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(24px, 2.1vw, 30px); line-height: 1.15; }
+
+.etapas { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.etapa { background: var(--surface); border-radius: 16px; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; }
+.periodo { color: var(--terra-text); }
+.etapa p, .interesses p { margin: 0; color: var(--soft); font-size: 16px; line-height: 1.55; }
+
+.proposito { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(32px, 5vw, 64px); align-items: center; }
+.frase { margin: 0; font-family: var(--serif); font-size: clamp(34px, 4.2vw, 60px); line-height: 1.08; max-width: 14em; }
+.orquidea { position: relative; aspect-ratio: 1; width: 100%; }
+.disco { position: absolute; inset: 0; border-radius: 50%; background: var(--surface); }
+.orqImg { position: absolute; left: 12.5%; top: -7%; width: 75%; height: auto; }
+
+.duas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(32px, 5vw, 64px); }
+.h2Small { margin: 0 0 28px; display: flex; align-items: center; gap: 16px; font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 3.4vw, 52px); line-height: 1.05; }
+.chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+.chips li { border: 1px solid var(--line); border-radius: 999px; padding: 10px 18px; font-size: 16px; }
+
+.alemHead { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 32px; flex-wrap: wrap; }
+.alemHead p { margin: 0; color: var(--soft); font-size: 18px; }
+.interesses { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.interesses li { border: 1px solid var(--line); border-radius: 16px; padding: 28px; display: flex; flex-direction: column; gap: 14px; }
+
+@media (max-width: 1100px) {
+  .etapas, .interesses { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .top, .proposito, .duas { grid-template-columns: 1fr; }
+  .retrato { max-width: 440px; }
+  .mil { width: 57%; }
+  .florFoto { left: -4%; }
+  .numeros { grid-template-columns: 1fr; gap: 16px; }
+  .orquidea { max-width: 320px; }
+}
+@media (max-width: 600px) {
+  .etapas, .interesses { grid-template-columns: 1fr; }
+}

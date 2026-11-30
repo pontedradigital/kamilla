@@ -1,0 +1,19 @@
+.footer { padding-top: clamp(96px, 12vw, 200px); padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 32px); }
+.email {
+  display: block; margin-top: 14px;
+  font-family: var(--serif); font-size: clamp(38px, 8.4vw, 136px); line-height: 1; letter-spacing: -0.02em;
+  text-decoration: none; color: var(--ink); overflow-wrap: anywhere;
+  transition: color .3s;
+}
+.email:hover { color: var(--terra-text); }
+.row {
+  margin-top: clamp(56px, 7vw, 96px); padding-top: 18px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 12px 32px; align-items: center; font-size: 14px; color: var(--soft);
+}
+.row a { text-decoration: none; color: var(--soft); }
+.row a:hover { color: var(--ink); }
+.install { background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 6px 14px; font-size: 13px; color: var(--soft); cursor: pointer; }
+button.install:hover { color: var(--ink); border-color: var(--soft); }
+span.install { border: 0; padding: 0; }
+.social { margin-left: auto; display: flex; gap: 20px; }
+@media (max-width: 700px) { .social { margin-left: 0; } }

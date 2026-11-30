@@ -1,0 +1,37 @@
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 18px); padding-bottom: 18px;
+  background: var(--bg);
+}
+.brand { display: flex; align-items: center; gap: 28px; text-decoration: none; }
+.brand img { height: 36px; width: auto; }
+.role { font-size: 14px; color: var(--soft); }
+.nav { display: flex; align-items: center; gap: 28px; font-size: 15px; }
+.nav a { text-decoration: none; color: var(--soft); transition: color .2s; }
+.nav a:hover { color: var(--ink); }
+.lang { display: inline-flex; gap: 8px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; }
+.lang a, .sheetLang a { color: var(--muted) !important; }
+.lang a[aria-current], .sheetLang a[aria-current] { color: var(--ink) !important; font-weight: 600; }
+.sheetLang { display: flex; gap: 20px; padding-top: 18px; font-size: 16px; }
+.sheetLang a { font-family: var(--sans) !important; font-size: 16px !important; border: 0 !important; padding: 0 !important; }
+.cta { background: var(--ink); color: var(--bg) !important; padding: 9px 18px; border-radius: 999px; font-weight: 500; transition: background .2s, transform .2s var(--ease-out); }
+.cta:hover { background: var(--white); transform: translateY(-1px); }
+.cta:active { transform: translateY(0); }
+
+.mobile { display: none; }
+.mobile summary { list-style: none; cursor: pointer; border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-size: 15px; color: var(--ink); }
+.mobile summary::-webkit-details-marker { display: none; }
+.sheet {
+  position: fixed; left: 0; right: 0; top: calc(env(safe-area-inset-top, 0px) + 76px);
+  background: var(--bg); border-top: 1px solid var(--line);
+  display: flex; flex-direction: column; padding: 8px max(var(--gutter), env(safe-area-inset-left, 0px)) 24px;
+}
+.sheet a { font-family: var(--serif); font-size: 40px; line-height: 1.2; padding: 10px 0; color: var(--ink) !important; border-bottom: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .role, .nav > a:not(.cta), .lang { display: none; }
+  .brand img { height: 30px; }
+  .nav { gap: 10px; }
+  .mobile { display: block; }
+}

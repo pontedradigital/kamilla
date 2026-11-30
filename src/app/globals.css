@@ -1,0 +1,60 @@
+/* Kamilla Emilia · portfólio. Tokens do design system (01 - Design System/tokens.css), tema escuro. */
+:root {
+  --bg: #130e12;
+  --surface: #1f1a1e;
+  --surface2: #2b262a;
+  --line: #3b373a;
+  --ink: #f0eced;
+  --soft: #c8c4c6;
+  --muted: #9c989a;
+  --terra: #d04d2d;
+  --terra-text: #d97157;
+  --terra-btn: #bb4528;
+  --menta: #c2ebb7;
+  --white: #ffffff;
+
+  --serif: var(--font-serif), Georgia, serif;
+  --sans: var(--font-sans), Arial, sans-serif;
+
+  --gutter: clamp(20px, 2.8vw, 40px);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { display: block; max-width: 100%; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+::selection { background: var(--terra); color: var(--white); }
+:focus-visible { outline: 2px solid var(--terra-text); outline-offset: 4px; border-radius: 2px; }
+
+.wrap {
+  width: 100%;
+  padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+}
+
+.skip {
+  position: absolute; left: 16px; top: -60px; z-index: 100;
+  background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; text-decoration: none;
+}
+.skip:focus { top: 12px; }
+
+/* Rótulo curto da marca (sobretítulo): 12px, 600, espaçado. */
+.label {
+  font-size: 12px; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
