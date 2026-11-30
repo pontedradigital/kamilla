@@ -49,7 +49,6 @@ export default function Transicao() {
       const veu = document.createElement("div");
       veu.className = "veu";
       const copia = logo.cloneNode() as HTMLImageElement;
-      copia.style.width = `${r.width}px`; copia.style.height = `${r.height}px`;
       camada.append(veu, copia);
       document.body.appendChild(camada);
       logo.style.visibility = "hidden";
@@ -59,11 +58,13 @@ export default function Transicao() {
       const esc = largura / r.width;
       const cx = (vw - largura) / 2, cy = (vh - r.height * esc) / 2;
 
-      // 1) a página sai (véu) e o logo vai grande para o centro
-      gsap.set(copia, { x: r.left, y: r.top });
+      // 1) a página sai (véu) e o logo vai grande para o centro.
+      // Anima largura/altura/posição (não "scale"): o SVG é redesenhado nítido em cada quadro.
+      // Com scale o navegador estica o logo pequeno da barra e ele fica borrado.
+      gsap.set(copia, { left: r.left, top: r.top, width: r.width, height: r.height });
       const ida = gsap.timeline();
       ida.to(veu, { opacity: 1, duration: 0.45, ease: "power2.inOut" }, 0)
-        .to(copia, { x: cx, y: cy, scale: esc, duration: 0.7, ease: "expo.inOut" }, 0);
+        .to(copia, { left: cx, top: cy, width: largura, height: r.height * esc, duration: 0.7, ease: "expo.inOut" }, 0);
       const trocou = new Promise<void>((ok) => { chegou.current = ok; });
       await ida;
       router.push(url.pathname + url.search + url.hash);
@@ -83,7 +84,7 @@ export default function Transicao() {
           ocupado = false;
         },
       });
-      volta.to(copia, { scale: esc * 2.4, opacity: 0, x: cx - largura * 0.7, y: cy - r.height * esc * 0.7, duration: 0.45, ease: "power3.in" }, 0)
+      volta.to(copia, { width: largura * 2.4, height: r.height * esc * 2.4, opacity: 0, left: cx - largura * 0.7, top: cy - r.height * esc * 0.7, duration: 0.45, ease: "power3.in" }, 0)
         .to(furo, { w: Math.max(vw, vh) * 26, duration: 1.05, ease: "expo.in", onUpdate: () => veu.style.setProperty("--furo", `${furo.w}px`) }, 0.05)
         .to(veu, { opacity: 0, duration: 0.3, ease: "power1.out" }, 0.85);
     };

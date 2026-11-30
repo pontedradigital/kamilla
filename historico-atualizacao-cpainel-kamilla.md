@@ -26,9 +26,10 @@ Portfólio da designer Kamilla Emília (Art Director e Designer UX/UI), feito em
 ## O que deu errado (e como foi resolvido)
 - Imagens ruins: as WebP antigas tinham compressão muito forte (ex.: a capa da Allura com 56 KB, vinda de um PNG de 1,6 MB), e o Next ainda comprimia cada uma de novo com qualidade 75. Resolvido refazendo as imagens a partir do PNG em alta e desligando a recompressão.
 - Peso: as imagens passaram de 9,5 MB para 17 MB no total. Cada página carrega só as imagens do projeto, e com carregamento tardio.
+- Logo borrado na transição: a cópia do logo crescia com `scale`, e o navegador esticava o desenho de 86 px da barra. Resolvido animando largura, altura e posição (`left`, `top`, `width`, `height`), para o SVG ser redesenhado nítido. Não usar `scale` para aumentar o logo.
 
 ## Última solicitação
-30/11/2026: fase 2 (Selected Work em spin scroll) e transição de página com o logo. Conferido no navegador: entrada, explosão e projeto seguinte no desktop; card e contador no celular (400 px, sem rolagem lateral); transição Sobre → Trabalhos medida quadro a quadro (cerca de 2 s); furo em forma de letras conferido em print; Home → Contato no celular sem erro. Build ok. Commit e push na `main`.
+30/11/2026: o logo que sai da barra na transição estava em péssima resolução. Corrigido em `src/components/Transicao.tsx`: animação por tamanho real em vez de `scale`. Conferido: com 633 px de largura no centro, o logo fica nítido e sem transform. Commit e push na `main`.
 
 ## Próximo passo
 - Seguir a proposta de motion: 3) partículas de fundo, 4) ajustes de títulos e parallax. Todo `pin` novo precisa de um invólucro próprio, pelo mesmo motivo do erro acima.

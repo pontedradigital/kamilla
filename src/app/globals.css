@@ -97,7 +97,7 @@ button { font: inherit; color: inherit; }
   -webkit-mask-composite: xor;
   mask: url(/img/logo-escuro.svg) center / var(--furo, 0px) auto no-repeat exclude, linear-gradient(#000 0 0);
 }
-.transicao img { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform, opacity; }
+.transicao img { position: absolute; max-width: none; }
 /* na explosão os cacos saem do card e voam pela tela */
 [data-works-grid][data-spin-on] > a > div:first-child { overflow: visible; background: transparent; }
 [data-works-grid][data-spin-on] > a > div:first-child [data-parallax] { overflow: hidden; border-radius: 6px; background: var(--surface); }
